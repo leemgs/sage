@@ -107,7 +107,16 @@ def lookup(key, body):
                 "authors": re.findall(r"(\w[\w-]*),", f("author")), "year": f("year"),
                 "venue": f("booktitle"), "pages": f("pages")}
     if m := re.search(r"(proceedings\.neurips\.cc[^}\s]+)", body):
-        h = get("https://" + m.group(1))
+        try:
+            h = get("https://" + m.group(1), tries=3)
+        except Exception as exc:  # host unreachable: fall back to arXiv, and say so
+            cands = arxiv_entry(query='ti:"' + latex_title(body)[:90] + '"')
+            best = max(cands, key=lambda e: difflib.SequenceMatcher(
+                None, norm(e["title"]), norm(latex_title(body))).ratio(), default=None)
+            if best is None:
+                raise
+            return {"source": "arXiv title search (NeurIPS host unreachable: "
+                              f"{type(exc).__name__}; volume and pages NOT re-verified)", **best}
         meta = dict(re.findall(r'<meta name="citation_(\w+)" content="([^"]*)"', h))
         authors = re.findall(r'<meta name="citation_author" content="([^"]*)"', h)
         return {"source": "NeurIPS proceedings", "title": meta.get("title", ""),
@@ -134,11 +143,22 @@ def lookup(key, body):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--json-out", default="paper/results/reference_check.json")
+    p.add_argument("--only", nargs="+", metavar="KEY",
+                   help="re-check only these keys and update their entries in --json-out "
+                        "(for references that failed on a network error)")
     a = p.parse_args()
     items = re.findall(r"\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})",
                        REF.read_text(), re.S)
     report, failed = [], []
+    previous = {}
+    if a.only and Path(a.json_out).exists():
+        previous = {r["key"]: r for r in json.loads(Path(a.json_out).read_text())}
     for key, body in items:
+        if a.only and key not in a.only:
+            report.append(previous[key])
+            if not previous[key]["ok"]:
+                failed.append(key)
+            continue
         title, author, yr = latex_title(body), first_author(body), year(body)
         try:
             rec = lookup(key, body)
