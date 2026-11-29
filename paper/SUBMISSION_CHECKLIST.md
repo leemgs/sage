@@ -58,6 +58,17 @@ history timestamps each before the first study call.
 
 ## 4. You still have to do (nobody else can)
 
+0. **Push the tag `v1.0.0`.** The manuscript names this tag as the reviewed version, but the
+   session that prepared the bundle may not push tags (the remote answered HTTP 403), so the tag
+   exists only in that session. From any clone with push rights run, using the commit in
+   `VERSION.txt`:
+   ```bash
+   git fetch origin
+   git tag -a v1.0.0 <commit from VERSION.txt> -m "Reviewed version submitted to Nature Machine Intelligence"
+   git push origin v1.0.0
+   ```
+   If you prefer not to tag, change the two sentences in "Data availability" and "Code availability"
+   to name the commit hash instead, rebuild (`cd paper && ./run.sh`) and re-run the checks.
 1. **Confirm the limits** on the journal's own Author Guidelines page (it requires a login that
    automated tools do not have): abstract, main text and Methods words, line numbers, article type.
 2. **Ethics wording.** Check with Sungkyunkwan University that "institutional ethics review was not
