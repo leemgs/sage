@@ -21,6 +21,8 @@ cp paper/COVER_LETTER.md "$OUT/cover_letter.md"
 cp paper/REPORTING_SUMMARY_DRAFT.md "$OUT/reporting_summary_draft.md"
 cp paper/SUBMISSION_CHECKLIST.md "$OUT/submission_checklist.md"
 mkdir -p "$OUT/figures"; cp paper/figures/accuracy.pdf paper/figures/by_category.pdf paper/figures/ablations.pdf "$OUT/figures/"
+python3 code/make_source_data.py >/dev/null
+mkdir -p "$OUT/source_data"; cp paper/source_data/* "$OUT/source_data/"
 { echo "repository: https://github.com/leemgs/sage"
   echo "branch: $(git rev-parse --abbrev-ref HEAD)"
   echo "commit: $(git rev-parse HEAD)"

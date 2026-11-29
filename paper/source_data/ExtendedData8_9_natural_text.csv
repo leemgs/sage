@@ -1,0 +1,27 @@
+study,model,quantity,n,value_pct_or_pp,ci95_low_pp,ci95_high_pp
+E8b temporal,dots-studio/dots-3-note-preview:free,accuracy_direct,300,30.0,,
+E8b temporal,dots-studio/dots-3-note-preview:free,accuracy_date_context,300,45.666666666666664,,
+E8b temporal,dots-studio/dots-3-note-preview:free,accuracy_structured,300,45.0,,
+E8b temporal,dots-studio/dots-3-note-preview:free,accuracy_situation,300,49.666666666666664,,
+E8b temporal,dots-studio/dots-3-note-preview:free,H1 situation-structured,300,4.666666666666667,0.0,9.427609427609427
+E8b temporal,dots-studio/dots-3-note-preview:free,H2 context-undated,225,22.22222222222222,15.517241379310345,28.846153846153843
+E8b temporal,dots-studio/dots-3-note-preview:free,control (static items),75,-4.0,-13.333333333333334,5.333333333333334
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_direct,300,36.666666666666664,,
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_date_context,300,55.666666666666664,,
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_structured,300,61.66666666666667,,
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_situation,300,59.0,,
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,H1 situation-structured,300,-2.666666666666667,-6.6006600660066,1.0101010101010102
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,H2 context-undated,225,26.666666666666668,18.777292576419214,34.04255319148936
+E8b temporal,nvidia/nemotron-3-ultra-550b-a55b:free,control (static items),75,-4.0,-9.333333333333334,0.0
+E9 geographic,dots-studio/dots-3-note-preview:free,accuracy_direct,297,10.774410774410773,,
+E9 geographic,dots-studio/dots-3-note-preview:free,accuracy_location_context,297,40.4040404040404,,
+E9 geographic,dots-studio/dots-3-note-preview:free,accuracy_structured,297,43.77104377104377,,
+E9 geographic,dots-studio/dots-3-note-preview:free,accuracy_situation,297,41.07744107744108,,
+E9 geographic,dots-studio/dots-3-note-preview:free,H1 situation-structured,297,-2.6936026936026933,-6.68693009118541,1.3289036544850499
+E9 geographic,dots-studio/dots-3-note-preview:free,H2 context-undated,297,29.629629629629626,22.945205479452056,36.177474402730375
+E9 geographic,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_direct,297,8.080808080808081,,
+E9 geographic,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_location_context,297,48.821548821548824,,
+E9 geographic,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_structured,297,54.54545454545454,,
+E9 geographic,nvidia/nemotron-3-ultra-550b-a55b:free,accuracy_situation,297,48.484848484848484,,
+E9 geographic,nvidia/nemotron-3-ultra-550b-a55b:free,H1 situation-structured,297,-6.0606060606060606,-9.58904109589041,-2.941176470588235
+E9 geographic,nvidia/nemotron-3-ultra-550b-a55b:free,H2 context-undated,297,40.74074074074074,33.22475570032573,48.26388888888889

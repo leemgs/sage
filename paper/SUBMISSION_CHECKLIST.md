@@ -3,7 +3,7 @@
 Manuscript: *Situation engineering: separating evidence applicability from availability in AI systems*
 (G. Lim). Reviewed version: Git tag `v1.0.0` of https://github.com/leemgs/sage (the commit
 hash is in `VERSION.txt` of this bundle). Everything below that says "verified" was checked by
-script on the built PDFs (`python code/check_desk_reject.py`, `python code/check_references.py`,
+script on the built PDFs (`python code/check_desk_reject.py` (includes `check_numbers.py`), `python code/check_references.py`,
 `python code/audit_submission.py`, `python -m pytest code/tests`).
 
 ## 1. Files to upload
@@ -14,6 +14,7 @@ script on the built PDFs (`python code/check_desk_reject.py`, `python code/check
 | `Lim_situation_engineering_SI.pdf` | Supplementary Information (10 pages, Notes 1–15) |
 | `Lim_situation_engineering_source.zip` | LaTeX source; compiles on its own (`./run.sh`) |
 | `figures/*.pdf` | Vector files of Figs. 2–4 (Fig. 1 is drawn in LaTeX/TikZ inside the source) |
+| `source_data/*.csv` | Source Data for every figure and table (reshaped from `paper/results`; see its README) |
 | `cover_letter.md` | Version A (Article) or Version B (presubmission enquiry) |
 | `reporting_summary_draft.md` | Answers to copy into the Nature Portfolio Reporting Summary web form |
 | `VERSION.txt`, `MANIFEST.sha256` | Reviewed commit and file checksums |
@@ -30,6 +31,8 @@ script on the built PDFs (`python code/check_desk_reject.py`, `python code/check
 | Figure legends | ≤ 350 words each | ≤ 74 |
 | References | ≤ 50 | 25, all cited, numbered in order of first citation, 25/25 verified against primary records |
 | Text in figures | 5–7 pt | 5.1–6.2 pt |
+| Numbers quoted in the text | equal to the archived results | 50/50 recomputed from the data (`code/check_numbers.py`) |
+| Total pages | **no limit could be confirmed** (the journal's guidelines need a login) | main PDF 26 pages (text to Methods end p. 19, references pp. 20–21, Extended Data pp. 22–26), SI 10 pages; limits are in words and display items |
 | Width | nothing beyond the text block | no page wider; no overfull boxes |
 
 ## 3. Statements, ready to paste (identical to the manuscript)

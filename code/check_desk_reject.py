@@ -47,6 +47,11 @@ def expand(name):
     return re.sub(r"\\input\{([^}]+)\}", lambda m: expand(m.group(1).lstrip("./")), tex)
 
 
+def pages_of(pdf):
+    out = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, check=True).stdout
+    return int(re.search(r"Pages:\s+(\d+)", out).group(1))
+
+
 def pdf_lines(pdf):
     out = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
                          capture_output=True, text=True, check=True).stdout
@@ -160,8 +165,26 @@ def main():
             break
     check("figure_text_min_printed_pt", smallest, len(smallest) == 4 and all(v >= 5.0 for v in smallest.values()))
 
+    # Page counts are reported, not judged: no total-page limit could be confirmed for
+    # the journal (its guidelines need a login); limits are in words and display items.
+    sections_at = {}
+    for number, page_text in enumerate(
+            subprocess.run(["pdftotext", "-layout", str(PAPER / "main.pdf"), "-"],
+                           capture_output=True, text=True, check=True).stdout.split("\f"), 1):
+        for name in ("Methods", "References", "Extended Data"):
+            if re.search(rf"(?m)^\s*{name}\s*$", page_text) and name not in sections_at:
+                sections_at[name] = number
+    res["page_counts"] = {"main_pdf_total": pages_of(PAPER / "main.pdf"),
+                          "supplementary_pdf": pages_of(PAPER / "supplementary.pdf"),
+                          "section_start_pages": sections_at}
+
+    numbers = subprocess.run([sys.executable, str(Path(__file__).with_name("check_numbers.py"))],
+                             capture_output=True, text=True)
+    check("manuscript_numbers_match_results", numbers.stdout.strip().splitlines()[-1],
+          numbers.returncode == 0)
+
     flat = " ".join(main_text.split())
-    mentioned ={int(x) for m in re.finditer(r"Extended Data Tables? ((?:\d+(?:, | and |–))*\d+)", flat)
+    mentioned = {int(x) for m in re.finditer(r"Extended Data Tables? ((?:\d+(?:, | and |–))*\d+)", flat)
                  for x in re.findall(r"\d+", m.group(1))}
     check("extended_data_mentioned_but_absent", sorted(x for x in mentioned if x > n_ed),
           all(x <= n_ed for x in mentioned))
