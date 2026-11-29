@@ -92,6 +92,9 @@ applicability, not availability, limits …"는 E7이 LLM 센서에서 sensing g
 - 결과: Fleiss κ world 0.92, answer 0.72, source 0.49, observer 0.43, scope 0.36, action 0.25,
   modality 0.20, temporal −0.07(코드북 문항 모호). 다수결–정답 일치 97–100%(temporal 63%).
   주석자 1의 빈 answer 1칸(저장 누락)은 본인에게 다시 받아 채움(Cato), 70문항 전체로 계산. Methods·보충 Note 10·Discussion 반영.
+- 보완(2026-11-29): 6개 칸에서 한 라벨이 82–94%를 차지해 κ가 낮아짐(kappa paradox). Gwet AC1 0.73–0.98(temporal 제외),
+  temporal은 AC1 −0.06·쌍별 일치 47%로 쏠림이 아닌 실제 불일치. `code/human_agreement_robustness.py`, 보충 Table 3.
+  남은 보완: temporal_state 문구를 고친 뒤 같은 70문항 재주석(사람 필요).
 - 내용: v0.2 패킷 3개를 독립 주석자 3명이 작성 → Kaggle 노트북으로 Fleiss κ 산출.
 - 담당: **사용자**(주석자 섭외). 절차: `paper/annotation_packets/KAGGLE_STEP_BY_STEP.md`.
 

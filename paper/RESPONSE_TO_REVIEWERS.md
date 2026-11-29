@@ -127,9 +127,13 @@ prompting does not detectably beat either (situation − chain-of-thought +0.5,
 Addressed. Three volunteer annotators (not authors; no compensation; ethics review
 not required) independently labelled the blinded 70-item stratified subset. Fleiss'
 κ: possible world 0.92, answer 0.72, source status 0.49, observer state 0.43,
-scope 0.36, action 0.25, modality 0.20, temporal relevance −0.07. The last reflects
-an ambiguous codebook item (one annotator marked almost every time-stamped item as
-time-dependent), which we report rather than recode. Descriptively, majority labels
+scope 0.36, action 0.25, modality 0.20, temporal relevance −0.07. In six slots one
+label makes up 82–94% of the labels, which depresses κ (the "kappa paradox"); Gwet's
+AC1, which is robust to this, is 0.73–0.98 for every slot except temporal relevance
+(−0.06; mean pairwise agreement 47%, range 21–61%). The temporal disagreement is thus
+genuine and reflects an ambiguous codebook item (one annotator marked almost every
+time-stamped item as time-dependent), which we report rather than recode
+(Supplementary Table 3). Descriptively, majority labels
 match the benchmark's reference labels on 97–100% of items for every slot except
 temporal relevance (63%); because the worked examples name the deciding slot per
 category, this partly reflects the instructions. One answer cell that was empty in a

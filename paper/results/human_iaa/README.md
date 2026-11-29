@@ -39,3 +39,13 @@ with the reference labels implied by each item's generated state. Interpretation
 the walkthrough given to annotators summarises which slot usually decides each category
 and suggests default values for the others, so agreement with the reference partly
 reflects these instructions.
+
+**Robustness to skewed labels (added 2026-11-29).** In six slots one label makes up
+82-94% of all labels, which lowers Fleiss' kappa even when raters usually agree.
+`python code/human_agreement_robustness.py` adds Gwet's AC1 (multi-rater, nominal), the
+share of the most frequent label, and pairwise agreement (`agreement_robustness.json`;
+Supplementary Table 3). AC1 is 0.73-0.98 for every slot except temporal relevance
+(-0.06; pairwise agreement 21-61%), so the temporal disagreement is genuine, not a
+skew artefact. Pairwise agreement depends on the pair: on answer, action, modality and
+scope annotators 2 and 3 agree on 97-100% of items, whereas pairs that include annotator 1
+agree on 69-79%. On temporal relevance even annotators 2 and 3 agree on only 61%.

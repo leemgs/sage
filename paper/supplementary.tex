@@ -135,24 +135,28 @@ three-persona run validates the workflow with injected disagreements; its files
 are machine-marked synthetic and are not human-subject evidence.
 
 \begin{table}[!ht]
-\centering\small
-\caption{Human agreement on the 70-item subset (three volunteer annotators). Fleiss'
-$\kappa$ and unanimous agreement per slot; the last column (descriptive, not
-pre-specified) is the share of items whose majority label equals the reference label
-implied by the generated state.}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Human agreement on the 70-item subset (three volunteer annotators; all slots use all 70
+items). Fleiss' $\kappa$; Gwet's AC1, which is robust to a
+dominant label; share of the most frequent label among all labels (prevalence);
+mean pairwise agreement with the range over the three annotator pairs; unanimous
+agreement; and, descriptively (not pre-specified), the share of items whose majority
+label equals the reference label implied by the generated state. All values in \%
+except $\kappa$ and AC1. A dominant label lowers $\kappa$ but not AC1; temporal state
+is low on both, so its disagreement is not an artefact of skew.}
 \label{stab:human-iaa}
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrcrr}
 \toprule
-Slot & Items & Fleiss' $\kappa$ & Unanimous (\%) & Majority = reference (\%) \\
+Slot & Fleiss' $\kappa$ & AC1 & Top label & Pairwise (range) & Unan. & Maj.\,=\,ref. \\
 \midrule
-action & 70 & 0.25 & 75.7 & 97.1 \\
-answer & 70 & 0.72 & 68.6 & 97.1 \\
-temporal state & 70 & $-$0.07 & 20.0 & 62.9 \\
-modality & 70 & 0.20 & 75.7 & 97.1 \\
-scope & 70 & 0.36 & 71.4 & 100.0 \\
-source status & 70 & 0.49 & 85.7 & 100.0 \\
-observer state & 70 & 0.43 & 90.0 & 100.0 \\
-world & 70 & 0.92 & 97.1 & 100.0 \\
+action & 0.25 & 0.81 & 87 & 83 (76--97) & 76 & 97 \\
+answer & 0.72 & 0.77 & 33 & 78 (69--97) & 69 & 97 \\
+temporal state & $-$0.07 & $-$0.06 & 53 & 47 (21--61) & 20 & 63 \\
+modality & 0.20 & 0.80 & 89 & 84 (76--97) & 76 & 97 \\
+scope & 0.36 & 0.73 & 82 & 81 (71--100) & 71 & 100 \\
+source status & 0.49 & 0.88 & 90 & 90 (86--100) & 86 & 100 \\
+observer state & 0.43 & 0.92 & 94 & 93 (90--100) & 90 & 100 \\
+world & 0.92 & 0.98 & 87 & 98 (97--100) & 97 & 100 \\
 \bottomrule
 \end{tabular}
 \end{table}

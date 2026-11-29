@@ -108,3 +108,12 @@ def test_declared_missing_cell_drops_item_from_that_slot_only(tmp_path):
     assert report["slots"]["answer"] == {"n_items": 0, "fleiss_kappa": None, "unanimous_rate": None}
     assert report["slots"]["world"]["n_items"] == 1
     assert report["declared_missing_cells_dropped"] == [{"slot": "answer", "item_id": "x-1"}]
+
+
+def test_gwet_ac1_matches_hand_computation():
+    rob_spec = importlib.util.spec_from_file_location("har", CODE / "human_agreement_robustness.py")
+    rob = importlib.util.module_from_spec(rob_spec)
+    rob_spec.loader.exec_module(rob)
+    # r=3, q=2: pa = (1 + 1/3)/2, pe = 2 * (5/6)(1/6), AC1 = (pa-pe)/(1-pe) = 7/13
+    assert abs(rob.gwet_ac1([["a", "a", "a"], ["a", "a", "b"]], 2) - 7 / 13) < 1e-12
+    assert rob.gwet_ac1([["a", "a", "a"], ["b", "b", "b"]], 2) == 1.0

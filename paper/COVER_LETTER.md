@@ -50,9 +50,9 @@ the null result plainly because it supports the paper's point: a prompt-level
 "situation" field is not situation awareness. Proprietary families beyond
 Gemini and natural text beyond temporal and geographic questions are stated as
 limitations and not claimed. Three volunteer annotators labelled a 70-item
-subset: answers and possible worlds agree well (Fleiss' κ 0.72 and 0.92), most
-state slots only slightly to moderately, and temporal relevance not at all,
-which I report as an ambiguity of the codebook.
+subset: Fleiss' κ is 0.20–0.92 for seven slots, lowered by one dominant label
+(Gwet's AC1 0.73–0.98), and −0.07 for temporal relevance, where the
+disagreement is genuine and which I report as an ambiguity of the codebook.
 
 Code, data, generator and item-level outputs are openly available at
 https://github.com/leemgs/sage under the MIT licence; an archival DOI will be
@@ -101,8 +101,9 @@ no detectable effect on control items whose undated reading already has the
 same answer.
 Language-model sensors close most of a rule-based sensor's gap (65.7% to
 79–87%) but not for information the text does not contain. Three volunteer
-annotators reach good agreement on answers (Fleiss' κ 0.72) but only slight to
-moderate agreement on most state slots. Proprietary families beyond Gemini and
+annotators agree well on seven slots (Gwet's AC1 0.73–0.98; Fleiss' κ is lower
+because one label dominates) but not on temporal relevance, an ambiguous codebook
+item. Proprietary families beyond Gemini and
 natural text for the five remaining categories are not yet completed and are
 stated as limitations.
 
