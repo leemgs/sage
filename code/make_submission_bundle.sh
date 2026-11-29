@@ -6,6 +6,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=dist/nmi_submission
+# The bundle must describe a committed state: refuse a dirty tree (PDFs and logs
+# rebuilt by run.sh are tolerated because the build is byte-reproducible).
+if [ -n "$(git status --porcelain -- . ':!paper/main.log' ':!paper/supplementary.log' ':!paper/*.aux')" ]; then
+  echo "working tree has uncommitted changes; commit first" >&2; exit 1
+fi
 rm -rf "$OUT"; mkdir -p "$OUT"
 (cd paper && ./run.sh >/dev/null)
 python3 code/audit_submission.py >/dev/null
@@ -14,6 +19,13 @@ cp paper/main.pdf "$OUT/Lim_situation_engineering_main.pdf"
 cp paper/supplementary.pdf "$OUT/Lim_situation_engineering_SI.pdf"
 cp paper/COVER_LETTER.md "$OUT/cover_letter.md"
 cp paper/REPORTING_SUMMARY_DRAFT.md "$OUT/reporting_summary_draft.md"
+cp paper/SUBMISSION_CHECKLIST.md "$OUT/submission_checklist.md"
+mkdir -p "$OUT/figures"; cp paper/figures/accuracy.pdf paper/figures/by_category.pdf paper/figures/ablations.pdf "$OUT/figures/"
+{ echo "repository: https://github.com/leemgs/sage"
+  echo "branch: $(git rev-parse --abbrev-ref HEAD)"
+  echo "commit: $(git rev-parse HEAD)"
+  echo "commit date: $(git log -1 --format=%cI)"
+  echo "tag at this commit: $(git tag --points-at HEAD | tr '\n' ' ')"; } > "$OUT/VERSION.txt"
 
 # LaTeX source: only what main.tex and supplementary.tex read.
 SRC=$(mktemp -d); trap 'rm -rf "$SRC"' EXIT
@@ -24,5 +36,5 @@ mkdir -p "$SRC/src"
 (cd "$SRC/src" && ./run.sh >/dev/null 2>&1) || { echo "source archive does not compile on its own"; exit 1; }
 (cd "$SRC/src" && rm -f ./*.aux ./*.log ./*.out ./*.pdf ./*.toc && zip -qr "$OLDPWD/$OUT/Lim_situation_engineering_source.zip" .)
 
-(cd "$OUT" && sha256sum ./* > MANIFEST.sha256)
+(cd "$OUT" && find . -type f ! -name MANIFEST.sha256 -print0 | sort -z | xargs -0 sha256sum > MANIFEST.sha256)
 echo "Wrote $OUT:"; ls -l "$OUT"
