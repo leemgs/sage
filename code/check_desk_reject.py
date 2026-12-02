@@ -165,6 +165,19 @@ def main():
             break
     check("figure_text_min_printed_pt", smallest, len(smallest) == 4 and all(v >= 5.0 for v in smallest.values()))
 
+    # PDF metadata must match the manuscript (indexing systems and editors read it).
+    def pdf_meta(pdf):
+        out = subprocess.run(["pdfinfo", str(PAPER / pdf)], capture_output=True, text=True, check=True).stdout
+        return {k: v.strip() for k, v in (line.split(":", 1) for line in out.splitlines() if ":" in line)}
+
+    kw = re.search(r"\\keywords\{(.*?)\}", (PAPER / "section/006_abstract_nmi.tex").read_text(), re.S).group(1)
+    title = re.search(r"\\title\{(.*?)\}", (PAPER / "section/001_title.tex").read_text(), re.S).group(1)
+    for pdf in ("main.pdf", "supplementary.pdf"):
+        meta = pdf_meta(pdf)
+        ok = (" ".join(kw.split()) == meta.get("Keywords") and meta.get("Author") == "Geunsik Lim"
+              and title in meta.get("Title", ""))
+        check(f"{pdf}_metadata_matches_manuscript", ok, ok)
+
     # Page counts are reported, not judged: no total-page limit could be confirmed for
     # the journal (its guidelines need a login); limits are in words and display items.
     sections_at = {}

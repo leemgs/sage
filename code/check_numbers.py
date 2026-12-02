@@ -182,11 +182,46 @@ want("developer count", "seven developers")
 if len(models) != 9 or len(developers) != 7:
     claims.append((f"data has {len(models)} models and {len(developers)} developers, not 9 and 7", "\0"))
 
+# --- the cover letter and the response to reviewers quote the same results -------------------------
+def norm_md(path):
+    t = Path(path).read_text().replace("\u2013", "-").replace("\u2212", "-").replace("\u2192", "->")
+    return " ".join(t.split())
+
+
+DOCS = {"cover letter": norm_md(P / "COVER_LETTER.md"), "response to reviewers": norm_md(P / "RESPONSE_TO_REVIEWERS.md")}
+doc_claims = []  # (document, label, expected)
+
+
+def want_doc(doc, label, expected):
+    doc_claims.append((doc, label, expected))
+
+
+for doc in DOCS:
+    want_doc(doc, "controlled predicted/corrupted accuracy", f"{100 * sc['predicted_state']:.1f}%")
+    want_doc(doc, "controlled corrupted accuracy", f"{100 * sc['corrupted_state']:.1f}%")
+want_doc("cover letter", "natural-text gain", f"{min(h2s):.0f}-{max(h2s):.0f} points")
+want_doc("cover letter", "sensor accuracy range", f"{100 * min(llm):.0f}-{100 * max(llm):.0f}%")
+want_doc("cover letter", "AC1 range", f"{min(rb[k]['gwet_ac1'] for k in others):.2f}-{max(rb[k]['gwet_ac1'] for k in others):.2f}")
+want_doc("cover letter", "Fleiss kappa range", f"{min(ag[k]['fleiss_kappa'] for k in others):.2f}-{max(ag[k]['fleiss_kappa'] for k in others):.2f}")
+want_doc("cover letter", "model and developer counts", "nine models from seven developers")
+temporal_gain = [v["nl_h2_dated_minus_undated_time_dependent"]["estimate_pp"] for v in j("e8_nl_stats.json")["models"].values()]
+want_doc("response to reviewers", "temporal gain range", f"{min(temporal_gain):.0f}-{max(temporal_gain):.0f} points")
+want_doc("response to reviewers", "dominant-label share", f"{min(dom):.0f}-{max(dom):.0f}%")
+want_doc("response to reviewers", "temporal AC1", num(rb["temporal_state"]["gwet_ac1"], d=2).replace("-", "-"))
+want_doc("response to reviewers", "temporal pairwise agreement", f"{100 * rb['temporal_state']['mean_pairwise_agreement']:.0f}%")
+want_doc("response to reviewers", "temporal pairwise range",
+         f"{100 * rb['temporal_state']['pairwise_agreement_range'][0]:.0f}-{100 * rb['temporal_state']['pairwise_agreement_range'][1]:.0f}%")
+want_doc("response to reviewers", "majority = reference range", f"{min(vr[k] for k in others):.0f}-{max(vr[k] for k in others):.0f}%")
+want_doc("response to reviewers", "majority = reference, temporal", f"{vr['temporal_state']:.0f}%")
+
+
 def main():
     missing = [(label, exp) for label, exp in claims if exp not in TEXT]
+    missing += [(f"{doc}: {label}", exp) for doc, label, exp in doc_claims if exp not in DOCS[doc]]
     for label, exp in missing:
         print(f"MISSING in text: {label}: expected {exp!r}")
-    print(f"{len(claims) - len(missing)}/{len(claims)} numeric claims found in the manuscript text")
+    total = len(claims) + len(doc_claims)
+    print(f"{total - len(missing)}/{total} numeric claims found in the manuscript text and cover documents")
     return 1 if missing else 0
 
 

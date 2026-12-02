@@ -32,6 +32,7 @@ script on the built PDFs (`python code/check_desk_reject.py` (includes `check_nu
 | References | ≤ 50 | 25, all cited, numbered in order of first citation, 25/25 verified against primary records |
 | Text in figures | 5–7 pt | 5.1–6.2 pt |
 | Numbers quoted in the text | equal to the archived results | 50/50 recomputed from the data (`code/check_numbers.py`) |
+| Reproduction of the controlled results | documented commands regenerate the committed files | 11 files byte-identical in a clean clone; Figs. 2-4 regenerate with the pinned `matplotlib==3.11.2` (`bash code/check_reproducibility.sh`) |
 | Total pages | **no limit could be confirmed** (the journal's guidelines need a login) | main PDF 26 pages (text to Methods end p. 19, references pp. 20–21, Extended Data pp. 22–26), SI 10 pages; limits are in words and display items |
 | Width | nothing beyond the text block | no page wider; no overfull boxes |
 
