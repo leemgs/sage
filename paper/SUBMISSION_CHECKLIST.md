@@ -1,8 +1,8 @@
 # Final submission checklist — Nature Machine Intelligence
 
 Manuscript: *Situation engineering: separating evidence applicability from availability in AI systems*
-(G. Lim). Reviewed version: Git tag `v1.0.0` of https://github.com/leemgs/sage (the commit
-hash is in `VERSION.txt` of this bundle). Everything below that says "verified" was checked by
+(G. Lim). Reviewed version: the Git commit of https://github.com/leemgs/sage named in
+`VERSION.txt` of this bundle (enter its hash in the submission form; no tag was created). Everything below that says "verified" was checked by
 script on the built PDFs (`python code/check_desk_reject.py` (includes `check_numbers.py`), `python code/check_references.py`,
 `python code/audit_submission.py`, `python -m pytest code/tests`).
 
@@ -58,21 +58,15 @@ references and is responsible for the manuscript. No empirical values were fabri
 history timestamps each before the first study call.
 
 **Data availability / Code availability.** Paste from `main.tex` (sections "Data availability",
-"Code availability"). Both name tag `v1.0.0`; no DOI is claimed.
+"Code availability"). Both refer to the commit hash given in the submission form; no DOI is claimed.
 
 ## 4. You still have to do (nobody else can)
 
-0. **Push the tag `v1.0.0`.** The manuscript names this tag as the reviewed version, but the
-   session that prepared the bundle may not push tags (the remote answered HTTP 403), so the tag
-   exists only in that session. From any clone with push rights run, using the commit in
-   `VERSION.txt`:
-   ```bash
-   git fetch origin
-   git tag -a v1.0.0 <commit from VERSION.txt> -m "Reviewed version submitted to Nature Machine Intelligence"
-   git push origin v1.0.0
-   ```
-   If you prefer not to tag, change the two sentences in "Data availability" and "Code availability"
-   to name the commit hash instead, rebuild (`cd paper && ./run.sh`) and re-run the checks.
+0. **Enter the commit hash in the submission form.** The "Data availability" and "Code availability"
+   statements identify the reviewed version by the commit hash you give in the form, not by a tag
+   (a tag could not be pushed from the preparation session and you chose not to create one). Use the
+   `commit:` line of `VERSION.txt`; that commit is on `main`. Do not push further commits that change
+   the paper after submitting; if you do, give the new `main` hash instead.
 1. **Confirm the limits** on the journal's own Author Guidelines page (it requires a login that
    automated tools do not have): abstract, main text and Methods words, line numbers, article type.
 2. **Ethics wording.** Check with Sungkyunkwan University that "institutional ethics review was not
@@ -87,8 +81,8 @@ history timestamps each before the first study call.
    family (Gemini), so the presubmission enquiry remains the safer first step.
 5. **Reporting Summary.** Copy `reporting_summary_draft.md` into the Nature Portfolio web form and
    choose the matching life/behavioural/social or "not applicable" sections yourself.
-6. **Archival DOI (optional).** Creating a GitHub Release of `v1.0.0` with the Zenodo integration
-   enabled would mint a permanent DOI from `.zenodo.json`; this cannot be undone, so it was not done.
+6. **Archival DOI (optional).** Creating a GitHub Release (which also creates a tag) with the Zenodo
+   integration enabled would mint a permanent DOI from `.zenodo.json`; this cannot be undone, so it was not done.
    If you do it, replace "no DOI is claimed" in the two statements with the DOI.
 
 ## 5. Known limitations the manuscript states (do not remove)
