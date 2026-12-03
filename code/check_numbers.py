@@ -188,7 +188,8 @@ def norm_md(path):
     return " ".join(t.split())
 
 
-DOCS = {"cover letter": norm_md(P / "COVER_LETTER.md"), "response to reviewers": norm_md(P / "RESPONSE_TO_REVIEWERS.md")}
+DOCS = {"cover letter": norm_md(P / "COVER_LETTER.md"), "response to reviewers": norm_md(P / "RESPONSE_TO_REVIEWERS.md"),
+        "presubmission enquiry": norm_md(P / "PRESUBMISSION_ENQUIRY.md")}
 doc_claims = []  # (document, label, expected)
 
 
@@ -200,10 +201,21 @@ for doc in DOCS:
     want_doc(doc, "controlled predicted/corrupted accuracy", f"{100 * sc['predicted_state']:.1f}%")
     want_doc(doc, "controlled corrupted accuracy", f"{100 * sc['corrupted_state']:.1f}%")
 want_doc("cover letter", "natural-text gain", f"{min(h2s):.0f}-{max(h2s):.0f} points")
-want_doc("cover letter", "sensor accuracy range", f"{100 * min(llm):.0f}-{100 * max(llm):.0f}%")
 want_doc("cover letter", "AC1 range", f"{min(rb[k]['gwet_ac1'] for k in others):.2f}-{max(rb[k]['gwet_ac1'] for k in others):.2f}")
 want_doc("cover letter", "Fleiss kappa range", f"{min(ag[k]['fleiss_kappa'] for k in others):.2f}-{max(ag[k]['fleiss_kappa'] for k in others):.2f}")
 want_doc("cover letter", "model and developer counts", "nine models from seven developers")
+for _doc in ("presubmission enquiry",):
+    want_doc(_doc, "natural-text gain", f"{min(h2s):.0f}-{max(h2s):.0f}")
+    want_doc(_doc, "sensor accuracy", f"{100 * s['rule_sensor']['end_to_end_accuracy']:.1f}% to {100 * min(llm):.0f}-{100 * max(llm):.0f}%")
+    want_doc(_doc, "AC1 range", f"AC1 {min(rb[k]['gwet_ac1'] for k in others):.2f}-{max(rb[k]['gwet_ac1'] for k in others):.2f}")
+    want_doc(_doc, "temporal AC1", f"AC1 is {num(rb['temporal_state']['gwet_ac1'], d=2)}")
+    want_doc(_doc, "dominant-label share", f"{min(dom):.0f}-{max(dom):.0f}%")
+    want_doc(_doc, "temporal pairwise agreement", f"{100 * rb['temporal_state']['mean_pairwise_agreement']:.0f}%")
+    want_doc(_doc, "controlled accuracy", "100%")
+    want_doc(_doc, "predicted/corrupted", f"{100 * sc['predicted_state']:.1f}% with text-inferred")
+    want_doc(_doc, "corrupted", f"{100 * sc['corrupted_state']:.1f}% under corruption")
+    want_doc(_doc, "models and developers", "nine language models from seven developers")
+    want_doc(_doc, "natural questions", f"{j('e8_nl_stats.json')['models'][next(iter(j('e8_nl_stats.json')['models']))]['n'] + next(iter(j('e9_geo_stats.json')['models'].values()))['n']} natural")
 temporal_gain = [v["nl_h2_dated_minus_undated_time_dependent"]["estimate_pp"] for v in j("e8_nl_stats.json")["models"].values()]
 want_doc("response to reviewers", "temporal gain range", f"{min(temporal_gain):.0f}-{max(temporal_gain):.0f} points")
 want_doc("response to reviewers", "dominant-label share", f"{min(dom):.0f}-{max(dom):.0f}%")

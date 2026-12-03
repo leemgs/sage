@@ -15,7 +15,8 @@ script on the built PDFs (`python code/check_desk_reject.py` (includes `check_nu
 | `Lim_situation_engineering_source.zip` | LaTeX source; compiles on its own (`./run.sh`) |
 | `figures/*.pdf` | Vector files of Figs. 2–4 (Fig. 1 is drawn in LaTeX/TikZ inside the source) |
 | `source_data/*.csv` | Source Data for every figure and table (reshaped from `paper/results`; see its README) |
-| `cover_letter.md` | Version A (Article) or Version B (presubmission enquiry) |
+| `cover_letter.md` | Version A (Article) |
+| `presubmission_enquiry.md` | Final presubmission enquiry (letter, ≤ 200-word summary, facts, anticipated questions) |
 | `reporting_summary_draft.md` | Answers to copy into the Nature Portfolio Reporting Summary web form |
 | `VERSION.txt`, `MANIFEST.sha256` | Reviewed commit and file checksums |
 
@@ -65,7 +66,8 @@ history timestamps each before the first study call.
 0. **Enter the commit hash in the submission form.** The "Data availability" and "Code availability"
    statements identify the reviewed version by the commit hash you give in the form, not by a tag
    (a tag could not be pushed from the preparation session and you chose not to create one). Use the
-   `commit:` line of `VERSION.txt`; that commit is on `main`. Do not push further commits that change
+   `manuscript last changed in commit:` line of `VERSION.txt` (later commits add documents or code
+   only); that commit is on `main`, and the same hash appears in the presubmission enquiry. Do not push further commits that change
    the paper after submitting; if you do, give the new `main` hash instead.
 1. **Confirm the limits** on the journal's own Author Guidelines page (it requires a login that
    automated tools do not have): abstract, main text and Methods words, line numbers, article type.
@@ -76,8 +78,8 @@ history timestamps each before the first study call.
    conflicts of interest. Authors of cited works in your area (for example temporal QA and dialogue
    state tracking) are natural candidates; their current affiliations and e-mail addresses were not
    verified here.
-4. **Article type.** Version A submits an Article; Version B asks the editor whether an Analysis fits
-   better. Human agreement is low for most state slots (κ 0.20–0.49) and there is one proprietary
+4. **Article type.** Version A submits an Article; the presubmission enquiry asks the editor whether an
+   Analysis fits better (it needs one confirmation from you: that no preprint has been posted). Human agreement is low for most state slots (κ 0.20–0.49) and there is one proprietary
    family (Gemini), so the presubmission enquiry remains the safer first step.
 5. **Reporting Summary.** Copy `reporting_summary_draft.md` into the Nature Portfolio web form and
    choose the matching life/behavioural/social or "not applicable" sections yourself.
