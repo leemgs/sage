@@ -25,8 +25,8 @@ script on the built PDFs (`python code/check_desk_reject.py` (includes `check_nu
 | Item | Limit | Manuscript |
 |---|---|---|
 | Abstract | ≤ 150 words | 149 |
-| Main text (Introduction–Discussion, no floats) | ≤ 3,500 words | 3,497 (texcount 3,439) |
-| Methods | ≈ 3,000 words | 2,967 (texcount 2,989) |
+| Main text (Introduction–Discussion, no floats) | ≤ 3,500 words | 3,491 (texcount 3,433) |
+| Methods | ≈ 3,000 words | 2,978 (texcount 3,000) |
 | Display items | ≤ 6 | 4 figures + 2 tables |
 | Extended Data | ≤ 10 | 10 tables |
 | Figure legends | ≤ 350 words each | ≤ 74 |

@@ -52,7 +52,7 @@ rather calibrate the framing to your expectations than over-claim.
 **Practical details.** The work has not been published and is not under consideration elsewhere;
 no preprint has been posted. It received no funding, and I declare no competing interests. Code,
 data, pre-registrations and item-level outputs are public at https://github.com/leemgs/sage
-(manuscript version: commit `93ac19a290c5ba27b9a919f875b7cd201cdc3cdf`); SituatedQA question
+(manuscript version: commit `c55b0d25f6e4d7a3893b891a2e35c48c61306d59`); SituatedQA question
 texts are not redistributed because the source states no licence. The use of generative AI tools
 is documented in the Methods.
 
@@ -91,7 +91,7 @@ natural text for five further categories and proprietary families beyond Gemini 
 | Title | Situation engineering: separating evidence applicability from availability in AI systems |
 | Author | Geunsik Lim (single author, corresponding), Sungkyunkwan University |
 | Article type asked about | Analysis, or Article (the question to the editors) |
-| Manuscript | abstract 149 words; main text 3,489 words; Methods 2,975 words; 4 figures + 2 tables; 10 Extended Data tables; 25 references; Supplementary Information 10 pages |
+| Manuscript | abstract 149 words; main text 3,491 words; Methods 2,978 words; 4 figures + 2 tables; 10 Extended Data tables; 25 references; Supplementary Information 10 pages |
 | Evidence | synthetic benchmark (4,200 items); 9 models, 7 developers; 597 natural questions; 3 annotators, 70 items |
 | Pre-registration | E6–E10 (`paper/PREREGISTRATION_*.md`); Git history timestamps each before the first call |
 | Funding / competing interests | none / none |
