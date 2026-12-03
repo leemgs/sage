@@ -134,6 +134,18 @@ def main():
         if pdf == "main.pdf":
             main_text = text
 
+    # Figures and tables must be cited in the order in which they appear (Nature requirement).
+    envs = re.findall(r"\\begin\{(figure\*?|table\*?)\}.*?\\label\{([^}]+)\}", full, re.S)
+    order_problems = []
+    for kind, scope in (("figure", body), ("table", body), ("table", ed)):
+        labels = [l for k, l in envs if k.startswith(kind) and f"\\label{{{l}}}" in scope]
+        cites = {l: body.find(f"\\ref{{{l}}}") for l in labels}
+        if any(v < 0 for v in cites.values()):
+            order_problems.append(f"uncited {kind}: {[l for l, v in cites.items() if v < 0]}")
+        elif sorted(labels, key=cites.get) != labels:
+            order_problems.append(f"{kind}s cited out of order")
+    check("floats_cited_in_order", order_problems, not order_problems)
+
     # Text inside figures must stay legible after scaling (Nature: 5-7 pt).
     widths = {}
     for m in re.finditer(r"\\includegraphics\[width=([\d.]*)\\linewidth\]\{([^}]+)\}", full):
