@@ -193,20 +193,22 @@
   "cited_first_author": "Schick",
   "cited_year": "2023",
   "record": {
-   "source": "arXiv title search (NeurIPS host unreachable: URLError; volume and pages NOT re-verified)",
+   "source": "NeurIPS proceedings",
    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
    "authors": [
-    "Timo Schick",
-    "Jane Dwivedi-Yu",
-    "Roberto Dessì",
-    "Roberta Raileanu",
-    "Maria Lomeli",
-    "Luke Zettlemoyer",
-    "Nicola Cancedda",
-    "Thomas Scialom"
+    "Schick",
+    "Dwivedi-Yu",
+    "Dessi",
+    "Raileanu",
+    "Lomeli",
+    "Hambro",
+    "Zettlemoyer",
+    "Cancedda",
+    "Scialom"
    ],
    "year": "2023",
-   "comment": ""
+   "volume": "36",
+   "pages": "68539-68551"
   },
   "error": null
  },
