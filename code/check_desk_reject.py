@@ -16,6 +16,7 @@ Usage (after `cd paper && ./run.sh`): python code/check_desk_reject.py
 from __future__ import annotations
 import json
 import re
+from collections import Counter
 import subprocess
 import sys
 from pathlib import Path
@@ -123,8 +124,15 @@ def main():
         check(f"{pdf}_placeholders", bad, not bad)
         outside = []
         for i, page in enumerate(pdf_lines(PAPER / pdf), 1):
-            box = [(float(a), float(b)) for a, b in
-                   re.findall(r'<line xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)"', page)]
+            # Margin line numbers (sn-jnl option "lineno") sit outside the text
+            # block by design. They are the numeric words sharing one x column
+            # (at least five on the page); those words are skipped, all else is kept.
+            page_words = [(float(a), float(b), w) for a, b, w in
+                     re.findall(r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)"[^>]*>([^<]*)</word>', page)]
+            cols = Counter(round(a) for a, _, w in page_words if re.fullmatch(r"\d{1,4}", w))
+            margin = {c for c, n in cols.items() if n >= 5}
+            box = [(a, b) for a, b, w in page_words
+                   if not (re.fullmatch(r"\d{1,4}", w) and round(a) in margin)]
             if box and max(b for _, b in box) - min(a for a, _ in box) > TEXT_WIDTH + 1:
                 outside.append(i)
         check(f"{pdf}_pages_wider_than_text_block", outside, not outside)
