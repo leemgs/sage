@@ -52,7 +52,7 @@ rather calibrate the framing to your expectations than over-claim.
 **Practical details.** The work has not been published and is not under consideration elsewhere;
 no preprint has been posted. It received no funding, and I declare no competing interests. Code,
 data, pre-registrations and item-level outputs are public at https://github.com/leemgs/sage
-(manuscript version: commit `c55b0d25f6e4d7a3893b891a2e35c48c61306d59`); SituatedQA question
+(manuscript version: commit `a06d3709fa2aba0e6fd465214a46abe67459f7e0`); SituatedQA question
 texts are not redistributed because the source states no licence. The use of generative AI tools
 is documented in the Methods.
 
