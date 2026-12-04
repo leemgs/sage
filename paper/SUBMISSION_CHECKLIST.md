@@ -36,6 +36,9 @@ script on the built PDFs (`python code/check_desk_reject.py` (includes `check_nu
 | Reproduction of the controlled results | documented commands regenerate the committed files | 11 files byte-identical in a clean clone; Figs. 2-4 regenerate with the pinned `matplotlib==3.11.2` (`bash code/check_reproducibility.sh`) |
 | Total pages | **no limit could be confirmed** (the journal's guidelines need a login) | main PDF 26 pages (text to Methods end p. 19, references pp. 20–21, Extended Data pp. 22–26), SI 10 pages; limits are in words and display items |
 | Width | nothing beyond the text block | no page wider; no overfull boxes |
+| Line numbers | expected by referees | main PDF numbered in the margin (sn-jnl `lineno`); SI unnumbered |
+| Fig. 1 layout | labels must not overlap drawing | panel labels a–d above each row (overlap fixed in this round) |
+| Title | ≤ 90 characters (confirm) | 88 characters |
 
 ## 3. Statements, ready to paste (identical to the manuscript)
 
@@ -70,7 +73,7 @@ history timestamps each before the first study call.
    only); that commit is on `main`, and the same hash appears in the presubmission enquiry. Do not push further commits that change
    the paper after submitting; if you do, give the new `main` hash instead.
 1. **Confirm the limits** on the journal's own Author Guidelines page (it requires a login that
-   automated tools do not have): abstract, main text and Methods words, line numbers, article type.
+   automated tools do not have): abstract, main text and Methods words, title length, article type.
 2. **Ethics wording.** Check with Sungkyunkwan University that "institutional ethics review was not
    required" is correct for volunteer annotation of synthetic items.
 3. **Cover letter, Version A.** Fill the two bracketed fields: suggested reviewers and excluded

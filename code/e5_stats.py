@@ -250,10 +250,9 @@ def main():
         safe = safe.replace("-flash", " Flash").replace("_", r"\_")
         lines.append(f"{safe} & {est('direct')} & {est('structured')} & "
                      f"{est('situation')} & {dest} & {tok:.0f} \\\\")
-        lines.append(f"{{\\scriptsize 95\\% CI}} & {{\\scriptsize {ci('direct')}}} & "
-                     f"{{\\scriptsize {ci('structured')}}} & "
-                     f"{{\\scriptsize {ci('situation')}}} & "
-                     f"{{\\scriptsize {dci}}} & \\\\")
+        # No size switch: in sn-jnl \scriptsize (9 pt) is larger than \footnotesize (7 pt).
+        lines.append(f"95\\% CI & {ci('direct')} & {ci('structured')} & "
+                     f"{ci('situation')} & {dci} & \\\\")
         if i < len(models) - 1:
             lines.append(r"\addlinespace[2pt]")
     lines += [r"\botrule", r"\end{tabular}", r"\end{table}", ""]
