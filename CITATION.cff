@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the SituationCatch-Bench diagnostic, please cite it as below."
-title: "Situation engineering: separating evidence applicability from availability in AI systems (SAGE / SituationCatch-Bench)"
+title: "Separating evidence applicability from availability in AI systems (SAGE / SituationCatch-Bench)"
 abstract: >-
   Code, data and item-level results for the paper 'Situation engineering:
   separating evidence applicability from availability in AI systems'. Includes

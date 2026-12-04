@@ -1,7 +1,7 @@
-# Situation Engineering / SCQA - NMI research package
+# Situation Engineering / SCQA - research package
 
 ## Target venue
-- **Primary submission target: Nature Machine Intelligence (NMI)**, Springer
+- **Submission target: Nature (Article)**, Springer
   Nature (`sn-jnl.cls`, Numbered/Nature reference style). `main.tex` directly
   includes the submission title, abstract and introduction; there is no stale
   fallback manuscript path.
@@ -64,7 +64,7 @@ The deterministic text sensor achieved 66.5%, and its deliberately corrupted
 state achieved 45.1%; these are controlled sensing diagnostics.
 
 ## Submission-critical limitation
-A competitive Nature Machine Intelligence submission would be substantially
+A competitive Nature submission would be substantially
 stronger with multiple independent model families, a larger independently
 authored natural-text evaluation, larger human annotation, and multilingual
 and multimodal stress tests. These experiments require external resources and

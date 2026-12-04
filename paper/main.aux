@@ -2,6 +2,7 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{zhang2021situatedqa,vu2023freshqa,meem2024pat}
 \Newlabel{1}{1}
 \newlabel{sec:introduction}{{1}{1}{}{section*.1}{}}
 \citation{zhang2021situatedqa,vu2023freshqa,meem2024pat,chen2021timeqa,chen2025chronoqa}
@@ -9,11 +10,11 @@
 \citation{asai2024selfrag,yao2023react,schick2023toolformer}
 \citation{mei2025context}
 \citation{zhong2026harness,lin2026ahe}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces From situation blindness to an applicability-aware response. \textbf  {a}, A supported appointment becomes stale after resignation. \textbf  {b}, Retrieval and relevance alone do not require resolution of that transition. \textbf  {c}, Situation engineering constructs a provenance-linked state, validates claim applicability and propagates unresolved variables into response policy. \textbf  {d}, SituationCatch-Bench isolates seven corresponding diagnostic axes.}}{3}{figure.1}\protected@file@percent }
-\newlabel{fig:engineering-planes}{{1}{3}{From situation blindness to an applicability-aware response. \textbf {a}, A supported appointment becomes stale after resignation. \textbf {b}, Retrieval and relevance alone do not require resolution of that transition. \textbf {c}, Situation engineering constructs a provenance-linked state, validates claim applicability and propagates unresolved variables into response policy. \textbf {d}, SituationCatch-Bench isolates seven corresponding diagnostic axes}{figure.1}{}}
-\newlabel{eq:contract}{{3}{3}{Situation Engineering framework}{equation.0.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Oracle-state diagnostic accuracy. Bars show exact action-and-answer accuracy of SCQA (given the oracle situation state) and three heuristic baselines on all $n=4{,}200$ generated items. The result demonstrates that the specified invariants are executable. It does not estimate end-to-end LLM accuracy because situation variables are supplied rather than inferred. All systems are deterministic, so repeated runs give identical values; no error bars are shown because items share template families and are not independent samples (Methods).}}{5}{figure.2}\protected@file@percent }
-\newlabel{fig:accuracy}{{2}{5}{Oracle-state diagnostic accuracy. Bars show exact action-and-answer accuracy of SCQA (given the oracle situation state) and three heuristic baselines on all $n=4{,}200$ generated items. The result demonstrates that the specified invariants are executable. It does not estimate end-to-end LLM accuracy because situation variables are supplied rather than inferred. All systems are deterministic, so repeated runs give identical values; no error bars are shown because items share template families and are not independent samples (Methods)}{figure.2}{}}
+\newlabel{eq:contract}{{3}{3}{Situation engineering framework}{equation.0.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces From situation blindness to an applicability-aware response. \textbf  {a}, A supported appointment becomes stale after resignation. \textbf  {b}, Retrieval and relevance alone do not require resolution of that transition. \textbf  {c}, Situation engineering constructs a provenance-linked state, validates claim applicability and propagates unresolved variables into response policy. \textbf  {d}, SituationCatch-Bench isolates seven corresponding diagnostic axes.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:engineering-planes}{{1}{4}{From situation blindness to an applicability-aware response. \textbf {a}, A supported appointment becomes stale after resignation. \textbf {b}, Retrieval and relevance alone do not require resolution of that transition. \textbf {c}, Situation engineering constructs a provenance-linked state, validates claim applicability and propagates unresolved variables into response policy. \textbf {d}, SituationCatch-Bench isolates seven corresponding diagnostic axes}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Oracle-state diagnostic accuracy. Bars show exact action-and-answer accuracy of SCQA (given the oracle situation state) and three heuristic baselines on all $n=4{,}200$ generated items. The result demonstrates that the specified invariants are executable. It does not estimate end-to-end LLM accuracy because situation variables are supplied rather than inferred. All systems are deterministic, so repeated runs give identical values; no error bars are shown because items share template families and are not independent samples (Methods).}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:accuracy}{{2}{6}{Oracle-state diagnostic accuracy. Bars show exact action-and-answer accuracy of SCQA (given the oracle situation state) and three heuristic baselines on all $n=4{,}200$ generated items. The result demonstrates that the specified invariants are executable. It does not estimate end-to-end LLM accuracy because situation variables are supplied rather than inferred. All systems are deterministic, so repeated runs give identical values; no error bars are shown because items share template families and are not independent samples (Methods)}{figure.2}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Accuracy by diagnostic category. Bars show exact action-and-answer accuracy of each system within each category ($n=600$ items per category). Each category isolates one applicability variable, enabling mechanism-level failure localization. Values are deterministic; no error bars are shown (Methods).}}{6}{figure.3}\protected@file@percent }
 \newlabel{fig:category}{{3}{6}{Accuracy by diagnostic category. Bars show exact action-and-answer accuracy of each system within each category ($n=600$ items per category). Each category isolates one applicability variable, enabling mechanism-level failure localization. Values are deterministic; no error bars are shown (Methods)}{figure.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Oracle-state component ablations. Bars show SCQA exact action-and-answer accuracy on all $n=4{,}200$ items when one state variable is removed (`none' is the intact system). Each removal produces exactly 300 errors, all in the category whose variable was removed. Values are deterministic; no error bars are shown (Methods).}}{7}{figure.4}\protected@file@percent }
@@ -24,15 +25,6 @@
 \newlabel{tab:evidence-ladder}{{1}{8}{Evidence ladder and permitted interpretation}{table.1}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Gemini-family E5 accuracy (\%; $n=210$ items, 30 per category) with 95\% cluster-bootstrap confidence intervals (categories as clusters; 3000 resamples), the paired situation$-$structured contrast, and cost. A contrast interval that excludes zero is a directional estimate only within this bounded analysis.}}{9}{table.2}\protected@file@percent }
 \newlabel{tab:e5-stats}{{2}{9}{Gemini-family E5 accuracy (\%; $n=210$ items, 30 per category) with 95\% cluster-bootstrap confidence intervals (categories as clusters; 3000 resamples), the paired situation$-$structured contrast, and cost. A contrast interval that excludes zero is a directional estimate only within this bounded analysis}{table.2}{}}
-\citation{zhang2021situatedqa}
-\citation{barwise1983situations}
-\citation{mccarthy1969problems,kowalski1986event,reiter2001knowledge}
-\citation{allen1983interval}
-\citation{alchourron1985logic,doyle1979truth}
-\citation{kaelbling1998pomdp,henderson2014second}
-\citation{snodgrass1992temporal}
-\citation{vanbenthem1996dynamic,stalnaker2002common}
-\citation{zhang2021situatedqa}
 \citation{zhang2021situatedqa}
 \bibcite{zhang2021situatedqa}{{1}{}{{}}{{}}}
 \bibcite{vu2023freshqa}{{2}{}{{}}{{}}}
@@ -47,6 +39,15 @@
 \bibcite{zhong2026harness}{{11}{}{{}}{{}}}
 \bibcite{lin2026ahe}{{12}{}{{}}{{}}}
 \bibcite{kim2025tdbench}{{13}{}{{}}{{}}}
+\citation{barwise1983situations}
+\citation{mccarthy1969problems,kowalski1986event,reiter2001knowledge}
+\citation{allen1983interval}
+\citation{alchourron1985logic,doyle1979truth}
+\citation{kaelbling1998pomdp,henderson2014second}
+\citation{snodgrass1992temporal}
+\citation{vanbenthem1996dynamic,stalnaker2002common}
+\citation{zhang2021situatedqa}
+\citation{zhang2021situatedqa}
 \bibcite{barwise1983situations}{{14}{}{{}}{{}}}
 \bibcite{mccarthy1969problems}{{15}{}{{}}{{}}}
 \bibcite{kowalski1986event}{{16}{}{{}}{{}}}

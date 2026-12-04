@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Desk-reject checks for the Nature Machine Intelligence manuscript (fails closed).
+"""Desk-reject checks for the Nature manuscript (fails closed).
 
-Checks the built PDFs and the LaTeX sources against the limits used for this
-submission (Nature-family guidance; confirm on the journal site before submitting):
-abstract <= 150 words; main text (Introduction to Discussion, excluding floats)
-<= 3,500 words; Methods <= 3,000 words; <= 6 display items; <= 10 Extended Data
-items; <= 50 references, all cited, numbered in order of first citation;
-figure legends <= 350 words; no citation in the abstract; required statements
-present; no unresolved references or placeholders in the PDFs; every Extended
+Checks the built PDFs and the LaTeX sources against Nature's research-article
+checklist (nature.com/documents/nature-manuscript-checklist-research.pdf, read
+2026-12-04) and the limits used for this submission: title <= 75 characters
+with no punctuation; summary paragraph <= 230 words with at least one
+reference; subheadings <= 40 characters; figure legends <= 300 words; <= 10
+Extended Data items; separate main-text and Methods reference lists, numbered
+continuously in order of first citation; mandatory statements present and in
+the checklist order. Limits not in that checklist and kept as conservative
+targets: main text (Introduction to Discussion, excluding floats) <= 3,500
+words; Methods <= 3,000 words; <= 6 display items; <= 50 references. Also: no unresolved references or placeholders in the PDFs; every Extended
 Data table and Supplementary Note mentioned exists; no text outside the text
 block on any page; no overfull boxes in the LaTeX logs.
 
@@ -24,8 +27,9 @@ from pathlib import Path
 PAPER = Path(__file__).resolve().parents[1] / "paper"
 MAIN_SECTIONS = ["010_introduction_nmi", "015_situation_engineering", "025_results_ncs",
                  "026_results_e5", "060_discussion"]
-REQUIRED = ["Data availability", "Code availability", "Author Contributions",
-            "Competing Interests"]
+# Nature checklist order: data and code availability, then the mandatory statements.
+REQUIRED = ["Data availability", "Code availability", "Acknowledgements", "Funding",
+            "Author contributions", "Competing interests", "Ethics statement", "Correspondence"]
 TEXT_WIDTH = 370.6  # pt, measured text block of sn-jnl
 
 
@@ -69,9 +73,18 @@ def main():
 
     sec = {s: (PAPER / "section" / f"{s}.tex").read_text() for s in MAIN_SECTIONS}
     abstract = (PAPER / "section/006_abstract_nmi.tex").read_text()
-    abstract = abstract[abstract.index("{%") + 2:abstract.index("\\keywords")].rsplit("}", 1)[0]
-    check("abstract_words", words(abstract), words(abstract) <= 150)
-    check("abstract_has_no_citation", "\\cite" not in abstract, "\\cite" not in abstract)
+    abstract = abstract[abstract.index("\\abstract{%") + 11:].rsplit("}", 1)[0]
+    check("abstract_words", words(abstract), words(abstract) <= 230)
+    n_cite = len(re.findall(r"\\cite", abstract))
+    check("abstract_has_reference", n_cite >= 1, n_cite >= 1)
+    title = re.search(r"\\title\{(.*?)\}", (PAPER / "section/001_title.tex").read_text(), re.S).group(1)
+    check("title_characters", len(title), len(title) <= 75)
+    check("title_has_no_punctuation", not re.search(r"[:;,.!?()\"']", title),
+          not re.search(r"[:;,.!?()\"']", title))
+    heads = [h for f in sorted((PAPER / "section").glob("0*.tex"))
+             for h in re.findall(r"\\subsection\*\{([^}]*)\}", f.read_text())]
+    long_heads = [h for h in heads if len(h) > 40]
+    check("subheadings_over_40_characters", long_heads, not long_heads)
     main_words = sum(words(t) for t in sec.values())
     check("main_text_words", main_words, main_words <= 3500)
     methods = words((PAPER / "section/070_methods.tex").read_text())
@@ -98,22 +111,34 @@ def main():
     check("extended_data_items", n_ed, n_ed <= 10)
     legends = [len(strip(c, False).split()) for c in
                re.findall(r"\\caption\{(.*?)\}\s*\\label\{fig", body, re.S)]
-    check("figure_legend_words_max", max(legends), max(legends) <= 350)
+    check("figure_legend_words_max", max(legends), max(legends) <= 300)
 
-    bib = re.findall(r"\\bibitem\{([^}]+)\}", (PAPER / "section/095_reference_nature.tex").read_text())
-    cited = []
-    for m in re.finditer(r"\\cite[tp]?\{([^}]+)\}", full):
-        for k in (x.strip() for x in m.group(1).split(",")):
-            if k not in cited:
-                cited.append(k)
+    main_bib = re.findall(r"\\bibitem\{([^}]+)\}", (PAPER / "section/095_reference_nature.tex").read_text())
+    meth_bib = re.findall(r"\\bibitem\{([^}]+)\}", (PAPER / "section/096_reference_methods.tex").read_text())
+    bib = main_bib + meth_bib
+
+    def cites(tex):
+        out = []
+        for m in re.finditer(r"\\cite[tp]?\{([^}]+)\}", tex):
+            for k in (x.strip() for x in m.group(1).split(",")):
+                if k not in out:
+                    out.append(k)
+        return out
+    cited = cites(full)
+    in_main = cites(full[:full.index("\\section*{Methods}")])
+    check("main_reference_list_is_main_text_citations", in_main == main_bib, in_main == main_bib)
     check("references", len(bib), len(bib) <= 50)
     check("references_uncited", [k for k in bib if k not in cited], all(k in cited for k in bib))
     check("citations_missing_from_list", [k for k in cited if k not in bib], all(k in bib for k in cited))
     check("references_in_first_citation_order", cited == bib, cited == bib)
 
-    main_tex = (PAPER / "main.tex").read_text()
-    missing = [r for r in REQUIRED if f"\\section*{{{r}}}" not in main_tex]
+    missing = [r for r in REQUIRED if f"\\section*{{{r}}}" not in full]
     check("required_statements_missing", missing, not missing)
+    pos = [full.index(f"\\section*{{{r}}}") for r in REQUIRED if r not in missing]
+    secpos = [full.find(f"\\section*{{{r}}}") for r in ["Discussion", "Methods", "Data availability"]]
+    refs_ok = (full.find("095_reference") < 0 and secpos[0] < full.index("\\bibitem{" + main_bib[0])
+               < secpos[1] < full.index("\\bibitem{" + meth_bib[0]) < secpos[2])
+    check("sections_in_nature_order", pos == sorted(pos) and refs_ok, pos == sorted(pos) and refs_ok)
     ethics = (PAPER / "section/070_methods.tex").read_text()
     check("ethics_statement", "Ethics" in ethics, "Ethics" in ethics)
 
@@ -190,12 +215,11 @@ def main():
         out = subprocess.run(["pdfinfo", str(PAPER / pdf)], capture_output=True, text=True, check=True).stdout
         return {k: v.strip() for k, v in (line.split(":", 1) for line in out.splitlines() if ":" in line)}
 
-    kw = re.search(r"\\keywords\{(.*?)\}", (PAPER / "section/006_abstract_nmi.tex").read_text(), re.S).group(1)
+    # Nature prints no keywords; the PDF's Keywords field is informational only.
     title = re.search(r"\\title\{(.*?)\}", (PAPER / "section/001_title.tex").read_text(), re.S).group(1)
     for pdf in ("main.pdf", "supplementary.pdf"):
         meta = pdf_meta(pdf)
-        ok = (" ".join(kw.split()) == meta.get("Keywords") and meta.get("Author") == "Geunsik Lim"
-              and title in meta.get("Title", ""))
+        ok = meta.get("Author") == "Geunsik Lim" and title in meta.get("Title", "")
         check(f"{pdf}_metadata_matches_manuscript", ok, ok)
 
     # Page counts are reported, not judged: no total-page limit could be confirmed for
@@ -204,8 +228,10 @@ def main():
     for number, page_text in enumerate(
             subprocess.run(["pdftotext", "-layout", str(PAPER / "main.pdf"), "-"],
                            capture_output=True, text=True, check=True).stdout.split("\f"), 1):
-        for name in ("Methods", "References", "Extended Data"):
-            if re.search(rf"(?m)^\s*{name}\s*$", page_text) and name not in sections_at:
+        for name in ("Methods", "References", "Methods references", "Extended Data"):
+            # A heading line may carry a margin line number before or after it.
+            if (re.search(rf"(?m)^\s*(?:\d{{1,4}}\s+)?{name}(?:\s+\d{{1,4}})?\s*$", page_text)
+                    and name not in sections_at):
                 sections_at[name] = number
     res["page_counts"] = {"main_pdf_total": pages_of(PAPER / "main.pdf"),
                           "supplementary_pdf": pages_of(PAPER / "supplementary.pdf"),

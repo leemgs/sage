@@ -1,6 +1,6 @@
 {
-  "title": "Situation engineering: separating evidence applicability from availability in AI systems (SAGE / SituationCatch-Bench)",
-  "description": "Code, data and item-level results for the paper 'Situation engineering: separating evidence applicability from availability in AI systems'. Includes SituationCatch-Bench (4,200 items, seven applicability categories), the deterministic generator and reference implementation, audited prompting studies of nine language models from seven developers (E5, E6, E8a, E10), natural-text temporal and geographic studies on SituatedQA (E8b, E9; question texts are not redistributed), a language-model sensor study (E7), pre-registrations, integrity audits, statistics, and human inter-annotator agreement from three volunteer annotators.",
+  "title": "Separating evidence applicability from availability in AI systems (SAGE / SituationCatch-Bench)",
+  "description": "Code, data and item-level results for the paper 'Separating evidence applicability from availability in AI systems'. Includes SituationCatch-Bench (4,200 items, seven applicability categories), the deterministic generator and reference implementation, audited prompting studies of nine language models from seven developers (E5, E6, E8a, E10), natural-text temporal and geographic studies on SituatedQA (E8b, E9; question texts are not redistributed), a language-model sensor study (E7), pre-registrations, integrity audits, statistics, and human inter-annotator agreement from three volunteer annotators.",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",

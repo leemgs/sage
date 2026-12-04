@@ -2,11 +2,11 @@
 %%  Springer Nature / Nature-family journal template
 %%  Class file required: sn-jnl.cls
 %%  Download: https://www.springernature.com/gp/authors/campaigns/latex-author-support
-%%  Target journal: Nature Machine Intelligence  (primary submission target)
+%%  Target journal: Nature (Article)
 %%
 %%  This is the single entry file for the paper. Build: ./run.sh
 %%  (pdflatex × 3 → main.pdf and supplementary.pdf)
-%%  Submission target: Nature Machine Intelligence.
+%%  Submission target: Nature.
 %% ============================================================
 
 \documentclass[
@@ -29,7 +29,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
 bookmarks=true, bookmarksopen=true,
-pdftitle={Situation engineering: separating evidence applicability from availability in AI systems},
+pdftitle={Separating evidence applicability from availability in AI systems},
 pdfauthor={Geunsik Lim},
 pdfsubject={Evidence applicability versus availability in AI systems},
 pdfkeywords={large language models, situation engineering, evidence applicability, situation awareness, hallucination, trustworthy artificial intelligence, temporal reasoning, question answering, agent systems}}
@@ -117,11 +117,17 @@ pdfkeywords={large language models, situation engineering, evidence applicabilit
 \pdfbookmark[1]{Discussion}{bookmark-discussion}
 \input{section/060_discussion}
 
+%% ---- Main-text references (Nature order: main text, references, Methods) ----
+\input{section/095_reference_nature.tex}
+
 %% ---- Methods (Nature: starred section, not counted in word limit) ----
 \pdfbookmark[1]{Methods}{bookmark-methods}
 \input{section/070_methods}
 
-%% ---- Data availability (Nature Portfolio: standalone statement) ----
+%% ---- Methods references (numbered on from the main-text list) ----
+\input{section/096_reference_methods.tex}
+
+%% ---- Data availability ----
 \section*{Data availability}
 SituationCatch-Bench v0.2 is included in the public source repository at
 \url{https://github.com/leemgs/sage} and in the submission package as
@@ -141,7 +147,7 @@ submission form. Repository-owned
 materials are distributed under the MIT licence; third-party data retain their
 source licences. No unminted DOI is represented as an existing deposit.
 
-%% ---- Code availability (Nature Portfolio: standalone statement) ----
+%% ---- Code availability ----
 \section*{Code availability}
 The complete executable implementation is included under \texttt{code/}.
 Running \texttt{python code/run\_diagnostic.py} regenerates the benchmark
@@ -158,23 +164,32 @@ commands; \texttt{SHA256SUMS.txt} records packaged artefact checksums. The revie
 version is the Git commit given in the submission form; no DOI is claimed unless an archive deposit
 has actually been minted.
 
-%% ---- Author Contributions ---------------------------------
-\section*{Author Contributions}
+%% ---- Mandatory statements, in the order of Nature's research-article checklist ----
+\input{section/090_ack.tex}
+
+\section*{Funding}
+The author received no specific funding for this work.
+
+\section*{Author contributions}
 G.L.: Conceptualization, Formal analysis, Investigation, Methodology,
 Software, Validation, Visualization, Writing -- original draft,
 Writing -- review \& editing.
 
-%% ---- Competing Interests ----------------------------------
-\section*{Competing Interests}
+\section*{Competing interests}
 The author declares no competing interests.
 
-%% ---- Acknowledgements -------------------------------------
-\input{section/090_ack.tex}
+\section*{Ethics statement}
+The only human participants were three adult volunteer annotators who labelled
+synthetic benchmark items, agreed to take part, were not compensated and
+provided no personal data; the author reports that institutional ethics review
+was not required for this activity. Their labels are released without names.
+Use of generative AI is described in Methods.
 
-%% ---- References -------------------------------------------
-\input{section/095_reference_nature.tex}
+\section*{Correspondence}
+Correspondence and requests for materials should be addressed to G.L.
+(\href{mailto:leemgs@g.skku.edu}{leemgs@g.skku.edu}).
 
-%% ---- Extended Data (NMI: up to 10 items; not counted as display items) ----
+%% ---- Extended Data (Nature: up to 10 items; not counted as display items) ----
 %% Kept after the references, as in Nature-family articles. Numbered
 %% "Extended Data Table n" with hyperlink anchors distinct from main tables.
 \clearpage
@@ -195,7 +210,7 @@ The author declares no competing interests.
 \input{section/tables/e9_geo_table}
 
 %% ---- Supplementary Information --------------------------------
-%% NMI: submitted as a SEPARATE file — see supplementary.tex
+%% Submitted as a SEPARATE file — see supplementary.tex
 %% (builds supplementary.pdf; Supplementary Notes 1–15 and their tables).
 
 \end{document}
