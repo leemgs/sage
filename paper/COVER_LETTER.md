@@ -13,9 +13,8 @@ identifier.
 
 Dear Editor,
 
-I submit the manuscript **"Situation engineering: separating evidence
-applicability from availability in AI systems"** for consideration as an Article
-in *Nature Machine Intelligence*.
+I submit the manuscript **"Separating evidence applicability from availability in AI systems"** for consideration as an Article in
+*Nature*.
 
 AI systems increasingly answer from retrieved documents, tools and memory, yet a
 distinct failure persists: a system retrieves a well-supported fact and applies

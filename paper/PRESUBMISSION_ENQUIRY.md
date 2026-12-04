@@ -1,4 +1,4 @@
-# Presubmission enquiry — Nature Machine Intelligence (final text, "Version B")
+# Presubmission enquiry — Nature (final text, "Version B")
 
 **How to use.** Paste section 1 as the enquiry or cover letter and section 2 into the summary
 field; section 3 lists the facts an editor usually asks for; section 4 is for you, not for the
@@ -14,9 +14,9 @@ paragraph). The public GitHub repository is not a preprint. If you have posted o
 
 Dear Editor,
 
-I would like to ask whether *Nature Machine Intelligence* would be interested in the manuscript
-**"Situation engineering: separating evidence applicability from availability in AI systems"**,
-and under which article type.
+I would like to ask whether *Nature* would be interested in the manuscript
+**"Separating evidence applicability from availability in AI systems"**
+as an Article.
 
 **The question.** AI systems can retrieve a well-supported fact and still apply it to the wrong
 time, scope, observer or possible world. The manuscript calls this failure *situation blindness*
@@ -44,15 +44,14 @@ covers two of the seven categories and two models; the only proprietary family i
 three volunteers agree well on seven annotation slots (Gwet's AC1 0.73–0.98) but not on temporal
 relevance, an ambiguity of our codebook that we report rather than recode.
 
-**Question to the editors.** Would NMI consider this work as an Analysis of a missing evaluation
-axis, or as an Article? Or would you advise strengthening the evidence first, for example with
+**Question to the editors.** Would *Nature* consider this work as an Article? Or would you advise strengthening the evidence first, for example with
 proprietary model families and a revised annotation round, before a full submission? I would
 rather calibrate the framing to your expectations than over-claim.
 
 **Practical details.** The work has not been published and is not under consideration elsewhere;
 no preprint has been posted. It received no funding, and I declare no competing interests. Code,
 data, pre-registrations and item-level outputs are public at https://github.com/leemgs/sage
-(manuscript version: commit `a06d3709fa2aba0e6fd465214a46abe67459f7e0`); SituatedQA question
+(manuscript version: commit `28889a682271d3802754b73eed95830f9c09a9e5`); SituatedQA question
 texts are not redistributed because the source states no licence. The use of generative AI tools
 is documented in the Methods.
 
@@ -88,10 +87,10 @@ natural text for five further categories and proprietary families beyond Gemini 
 
 | Item | Value |
 |---|---|
-| Title | Situation engineering: separating evidence applicability from availability in AI systems |
+| Title | Separating evidence applicability from availability in AI systems |
 | Author | Geunsik Lim (single author, corresponding), Sungkyunkwan University |
-| Article type asked about | Analysis, or Article (the question to the editors) |
-| Manuscript | abstract 149 words; main text 3,491 words; Methods 2,978 words; 4 figures + 2 tables; 10 Extended Data tables; 25 references; Supplementary Information 10 pages |
+| Article type asked about | Article |
+| Manuscript | summary paragraph 210 words; main text 3,422 words; Methods 2,970 words; 4 figures + 2 tables; 10 Extended Data tables; 25 references; Supplementary Information 10 pages |
 | Evidence | synthetic benchmark (4,200 items); 9 models, 7 developers; 597 natural questions; 3 annotators, 70 items |
 | Pre-registration | E6–E10 (`paper/PREREGISTRATION_*.md`); Git history timestamps each before the first call |
 | Funding / competing interests | none / none |
