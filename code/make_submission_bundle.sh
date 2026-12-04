@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assemble the files for the Nature Machine Intelligence submission system into
+# Assemble the files for the Nature submission system into
 # dist/nmi_submission/ (git-ignored): PDFs, a self-contained LaTeX source archive
 # (checked to compile on its own), the cover letter, the reporting-summary draft
 # and a SHA-256 manifest. Run from the repository root: bash code/make_submission_bundle.sh

@@ -1,6 +1,6 @@
 \section*{Results}
 
-\subsection*{A controlled benchmark isolates seven applicability invariants}
+\subsection*{A controlled applicability benchmark}
 
 SituationCatch-Bench v0.2 contains 4,200 generated English instances, with 600
 instances in each of seven diagnostic categories: temporal state change,
@@ -16,7 +16,7 @@ is the most recent one in exactly half of the items, so neither a constant
 answer nor a recency rule can exceed chance on the decisive variable (Methods).
 Version 0.1 lacked this balancing; it is archived with its results.
 
-\subsection*{Oracle-state control satisfies the generated invariants}
+\subsection*{Oracle states satisfy every invariant}
 
 SCQA was compared with lexical retrieval, recency-ranked retrieval and a
 latest-mention rule. All methods received the same generated claims; SCQA alone
@@ -69,7 +69,7 @@ failure localization. Values are deterministic; no error bars are shown
 \label{fig:category}
 \end{figure}
 
-\subsection*{Component ablations produce matched failure signatures}
+\subsection*{Ablations fail only their own category}
 
 Removing any one of temporal validity, source status, modality, scope, observer
 knowledge, world identity or missing-variable detection produces exactly 300
@@ -96,7 +96,7 @@ are shown (Methods).}
 \label{fig:ablation}
 \end{figure}
 
-\subsection*{Partial observability exposes a sensing gap}
+\subsection*{Inferred states expose a sensing gap}
 
 We evaluated two observability regimes. In the evidence-complete control, all
 required variables are supplied in the structured state. In the text-only
@@ -124,21 +124,16 @@ errors are attributable to sensing, zero to update/policy under gold state, and
 generation is a fixed renderer.
 
 
-\subsection*{Progressive stress testing separates execution, sensing and validation}
+Read as a three-stage stress test, the sequence
+$100.0\%\rightarrow66.5\%\rightarrow45.1\%$ separates execution (oracle
+state), sensing (text-derived state) and validation (targeted corruption), with
+losses of 33.5 and 21.4 percentage points. Every stage was executed on all
+4,200 items and item-level outputs are archived. It is not a learning curve or
+a comparison of models, and the last stage is an intentionally severe
+intervention, so monotonic degradation is a diagnostic expectation rather than
+an independently discovered population effect.
 
-Read as a three-stage stress test, the complete benchmark produces
-$100.0\%\rightarrow66.5\%\rightarrow45.1\%$: an oracle state tests execution,
-a text-derived state adds sensing error, and targeted corruption tests whether
-unvalidated state can propagate into the answer. The corresponding losses are
-33.5 and 21.4 percentage points. This progression is empirical in the limited
-sense that every stage was executed on all 4,200 items and item-level outputs
-are archived. It is not a learning curve, a comparison of three models or an
-estimate of robustness to naturally occurring corruption. In particular, the
-last stage is an intentionally severe intervention selected to damage source,
-modality and scope fields; monotonic degradation is therefore a diagnostic
-expectation rather than an independently discovered population effect.
-
-\subsection*{Natural-language benchmarks establish prevalence, not SCQA efficacy}
+\subsection*{Prevalence in natural benchmarks}
 
 Independent resources show that situation dependence is not confined to the
 generated benchmark. SituatedQA reported that approximately 16.5\% of sampled
@@ -149,7 +144,7 @@ freshness, evolving facts and temporal validity
 ~\cite{vu2023freshqa,meem2024pat,chen2021timeqa,chen2025chronoqa,kim2025tdbench}.
 These studies motivate the problem; they are not evaluations of SCQA.
 
-\subsection*{An evidence ladder separates established findings from open claims}
+\subsection*{An evidence ladder bounds the claims}
 
 Table~\ref{tab:evidence-ladder} makes the claim boundary explicit. Within its
 co-designed conformance suite, the study shows that seven applicability
