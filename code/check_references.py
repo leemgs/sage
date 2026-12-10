@@ -21,7 +21,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-REF = Path(__file__).resolve().parents[1] / "paper/section/095_reference_nature.tex"
+SECTION = Path(__file__).resolve().parents[1] / "paper/section"
+REFS = [SECTION / "095_reference_nature.tex", SECTION / "096_reference_methods.tex"]  # main + Methods lists
 UA = {"User-Agent": "reference-check/1.0"}
 # Items without a DOI/arXiv/ACL/NeurIPS/ISBN link that are verified by a fixed record.
 MANUAL = {
@@ -147,8 +148,8 @@ def main():
                    help="re-check only these keys and update their entries in --json-out "
                         "(for references that failed on a network error)")
     a = p.parse_args()
-    items = re.findall(r"\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})",
-                       REF.read_text(), re.S)
+    items = [it for r in REFS if r.exists() for it in re.findall(
+        r"\\bibitem\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})", r.read_text(), re.S)]
     report, failed = [], []
     previous = {}
     if a.only and Path(a.json_out).exists():
