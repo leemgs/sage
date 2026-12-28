@@ -12,10 +12,12 @@ The study design (models, provider gateway, conditions, sample) is read from
 ``code/experiment_manifest.e5.json`` so the driver and the archived manifest
 cannot drift apart.
 
-Credit-free validation (proves the harness is runnable without spending):
+Credit-free validation (proves the harness is runnable without spending;
+writes only to the git-ignored dist/e5_mock/):
     python3 code/run_e5.py --provider mock --smoke 5
 
-Real pilot rerun (requires GEMINI_API_KEY; scope and models are frozen in the manifest):
+Real pilot rerun (requires the key of the manifest provider, OPENROUTER_API_KEY;
+scope and models are frozen in the manifest):
     python3 code/run_e5.py
 
 Cheap preflight against the configured provider before the full run:
@@ -33,6 +35,12 @@ from pathlib import Path
 # Resolve paths relative to the repository root (this file lives in code/).
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = Path(__file__).resolve().parent / "experiment_manifest.e5.json"
+DEFAULT_OUT_DIR = "paper/results/raw"
+DEFAULT_SUMMARY = "paper/results/multimodel_summary.csv"
+# A mock run only checks the harness. Its files go to this git-ignored scratch
+# directory so it neither resumes from nor overwrites the committed E5 study
+# (raw JSONL, audit, summary and manuscript table).
+MOCK_DIR = "dist/e5_mock"
 
 # Provider -> required environment variable. Mirrors ADAPTERS in
 # run_multimodel_eval.py; kept here so the driver can preflight before spending.
@@ -99,9 +107,9 @@ def main() -> int:
     p.add_argument("--per-category", type=int, default=30,
                    help="Items per category when rendering the sample.")
     p.add_argument("--seed", type=int, default=20260718)
-    p.add_argument("--out-dir", default="paper/results/raw",
+    p.add_argument("--out-dir", default=DEFAULT_OUT_DIR,
                    help="Directory for per-model raw JSONL.")
-    p.add_argument("--summary", default="paper/results/multimodel_summary.csv")
+    p.add_argument("--summary", default=DEFAULT_SUMMARY)
     p.add_argument("--conditions", nargs="+", default=m.get("conditions"))
     p.add_argument("--smoke", type=int, default=None,
                    help="Limit to N items per model for a cheap preflight.")
@@ -114,6 +122,12 @@ def main() -> int:
     models = args.models or manifest_models(m)
     if provider == "mock" and not args.models:
         models = models[:1] or ["pipeline-check"]
+    mock = provider == "mock"
+    if mock:
+        if args.out_dir == DEFAULT_OUT_DIR:
+            args.out_dir = f"{MOCK_DIR}/raw"
+        if args.summary == DEFAULT_SUMMARY:
+            args.summary = f"{MOCK_DIR}/multimodel_summary.csv"
     if not models:
         print("No models configured; set them in the manifest or pass --models.",
               file=sys.stderr)
@@ -181,8 +195,14 @@ def main() -> int:
     # A summary of a quota-truncated run is dangerously easy to mistake for a
     # balanced experiment.  Refuse to generate a manuscript table until every
     # requested model/condition covers every frozen item and category.
-    rc = run([sys.executable, "code/audit_e5.py", *existing,
-              "--data", args.data, "--conditions", *args.conditions])
+    audit_cmd = [sys.executable, "code/audit_e5.py", *existing,
+                 "--data", args.data, "--conditions", *args.conditions]
+    if mock:
+        # Keep the committed audit files; a --smoke mock run is partial by design.
+        audit_cmd += ["--json-out", f"{MOCK_DIR}/e5_integrity_audit.json",
+                      "--csv-out", f"{MOCK_DIR}/e5_audited_summary.csv",
+                      "--allow-incomplete"]
+    rc = run(audit_cmd)
     if rc != 0:
         print("E5 integrity gate failed; manuscript table was not generated.",
               file=sys.stderr)
@@ -195,7 +215,10 @@ def main() -> int:
     # Regenerate the manuscript E5 table from the fresh summary. The generator
     # drops mock/empty rows and writes a PENDING placeholder when no real model
     # rows exist, so this is safe to run after any provider (including mock).
-    return run([sys.executable, "code/make_e5_table.py", "--summary", args.summary])
+    table_cmd = [sys.executable, "code/make_e5_table.py", "--summary", args.summary]
+    if mock:
+        table_cmd += ["--out", f"{MOCK_DIR}/e5_multimodel_table.tex"]
+    return run(table_cmd)
 
 
 if __name__ == "__main__":
