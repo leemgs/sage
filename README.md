@@ -39,17 +39,45 @@ SAGE는 인공지능이 질문에 답하거나 행동을 결정할 때 단순히
 
 ## 저장소 구성
 
-- `code/`: SCQA 구현, gold/predicted/corrupted-state 실험, 다중 LLM 평가 및 독립 annotation 도구를 포함합니다.
-- `paper/`: `main.tex`을 시작 파일로 하는 연구논문, 보충자료, 실험 데이터, 결과, 그림, 발표자료와 시각 자산을 포함합니다.
-
 실행 가능한 소스와 개발 의존성은 `code/`에, 논문 및 연구 결과물은
 `paper/`에 두는 2개 폴더 원칙을 적용합니다. 저장소 루트에는 안내, 인용,
-라이선스와 저장소 설정 파일만 유지합니다.
+라이선스와 저장소 설정 파일(`CITATION.cff`, `.zenodo.json`, `LICENSE`)만 유지합니다.
+
+```
+code/
+├── scqa/engine.py                # SCQA 참조 구현 (상황 state 구성·검증 엔진)
+├── run_diagnostic.py             # SituationCatch-Bench 생성 + 그림 2-4 데이터
+├── make_figures.py               # 그림 2-4
+├── run_experiments.py            # gold / predicted / corrupted-state 평가
+├── run_e5.py                     # E5 실행 드라이버 (experiment_manifest.e5.json)
+├── run_multimodel_eval.py        # provider별 LLM 평가 러너 (raw JSONL, 재개 가능)
+├── run_e6_e7.sh, run_e8.sh, run_e9.sh, run_e10.sh   # 사전 등록 실험 실행 스크립트
+├── audit_*.py, *_stats.py, make_*_table.py          # 무결성 감사, 통계, 논문 표 생성
+├── annotation_cli.py, annotation_workbooks.py       # 독립 annotation 패킷·점수
+├── check_reproducibility.sh      # clean clone 재현 검사 (PyPI 접근 필요)
+├── make_submission_bundle.sh     # 제출 파일 묶음 → dist/nmi_submission/
+├── requirements-dev.txt, requirements-diagnostic.txt
+└── tests/                        # pytest 테스트
+paper/
+├── main.tex, supplementary.tex, section/, supplementary/, sn-jnl.cls, run.sh
+├── data/                         # SituationCatch-Bench v0.2, LLM/RAG 샘플, SituatedQA ID 목록, v0.1/
+├── results/                      # 항목별 결과, raw 응답(raw*/), 감사·통계, human_iaa/, simulated_iaa/
+├── figures/, source_data/, annotation_packets/, presentation/, assets/
+├── PREREGISTRATION_E6_E7.md, _E8.md, _E9.md, _E10.md
+└── SHA256SUMS.txt                # 주요 산출물 체크섬
+```
+
+## 요구 사항
+
+- Python 3.12. SCQA와 평가 코드는 표준 라이브러리만 사용합니다.
+- 테스트: `pytest`, annotation workbook: `openpyxl` (`code/requirements-dev.txt`)
+- 벤치마크 생성과 그림: `numpy`, `pandas`, `scipy`, `matplotlib` (`code/requirements-diagnostic.txt`)
+- 논문 빌드: `pdflatex` (BibTeX 불필요)
 
 ## 빠른 재현
 
 ```bash
-python code/run_diagnostic.py      # 벤치마크 + 그림 2-4 데이터 (numpy/pandas/scipy 필요)
+python code/run_diagnostic.py      # 벤치마크 + 그림 2-4 데이터 (requirements-diagnostic.txt 필요)
 python code/make_figures.py
 PYTHONPATH=code python code/run_experiments.py
 PYTHONPATH=code python -m pytest -q code/tests
@@ -64,14 +92,30 @@ python code/audit_e5.py paper/results/raw/e5_gemini_*.jsonl \
   --conditions direct structured situation
 python code/make_rag_table.py
 cd paper && sha256sum -c SHA256SUMS.txt
+bash code/check_reproducibility.sh   # clean clone에서 재생성 후 커밋된 파일과 비교
 ```
 
+`code/tests/test_check_numbers.py`의 일부 테스트는 git history(논문 파일의 마지막
+변경 commit)를 확인하므로 전체 history가 있는 clone에서 실행해야 합니다.
+
+## LLM 실험 재실행
+
 E5 실행 계획은 API key 없이 `python code/run_e5.py --dry-run`으로
-확인할 수 있습니다. 실제 재실행에는 `GEMINI_API_KEY`와 provider
-사용료가 필요합니다. 평가 코드는 실제 API 응답을 raw JSONL로
-보존하며, 누락된 model call을 가상 결과로 대체하지 않습니다. Human
-agreement 또한 세 명 이상의 독립 annotation 파일이 완성되기 전에는
-보고하지 않습니다.
+확인할 수 있습니다. `python code/run_e5.py --provider mock --smoke 5`는 비용 없이
+실행 경로만 검사하며, 결과는 git에서 제외되는 `dist/e5_mock/`에만 기록됩니다.
+실제 재실행은 manifest에 고정된 provider(OpenRouter)를 사용하므로
+`OPENROUTER_API_KEY`와 provider 사용료가 필요합니다. E6·E7은
+`bash code/run_e6_e7.sh`, 무료(`:free`) 엔드포인트만 쓰는 E8·E9·E10은
+`bash code/run_e8.sh`, `bash code/run_e9.sh`, `bash code/run_e10.sh`로 실행·재개합니다
+(E8b·E9는 SituatedQA 로컬 사본과 `code/prepare_situatedqa_eval.py`,
+`code/prepare_situatedqa_geo_eval.py`로 만든 샘플이 필요합니다).
+지원하는 키 환경변수 이름은 `OPENROUTER_API_KEY`, `GEMINI_API_KEY`,
+`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `XAI_API_KEY`입니다.
+
+평가 코드는 실제 API 응답을 raw JSONL로 보존하며, 누락된 model call을
+가상 결과로 대체하지 않습니다. Human agreement는 실제 annotator 파일에서만
+계산합니다. 세 명의 자원 annotator가 70개 층화 subset을 독립적으로 평가한 결과와
+처리 절차는 [`paper/results/human_iaa/`](paper/results/human_iaa/README.md)에 있습니다.
 
 ## 논문 제출 상태
 
@@ -84,10 +128,10 @@ agreement 또한 세 명 이상의 독립 annotation 파일이 완성되기 전�
 - 제출본을 고정하는 Git commit 또는 release tag
 - 실제 archive deposit 후에만 기재할 DOI
 
-Gemini 외 독점(proprietary) model family, temporal 외 범주의 독립 natural-text
-corpus, human inter-annotator agreement는 아직 완료되지 않은 확증 과제입니다
-(오픈웨이트·무료 모델 6개 개발사 복제와 SituatedQA temporal 300문항 연구 E8, geographic
-297문항 연구 E9는 완료). 저장소는 이를 완료된 실험으로 주장하지 않습니다.
+Gemini 외 독점(proprietary) model family와 temporal 외 범주의 독립
+natural-text corpus는 아직 완료되지 않은 확증 과제입니다(오픈웨이트·무료 모델 6개 개발사
+복제, SituatedQA temporal 300문항 연구 E8, geographic 297문항 연구 E9, 더 강한 prompting
+baseline 연구 E10, 자원 annotator 3명의 human inter-annotator agreement는 완료). 저장소는 이를 완료된 실험으로 주장하지 않습니다.
 상세한 제출 gate는 [`paper/REVIEWER_READINESS.md`](paper/REVIEWER_READINESS.md),
 재현 범위와 제한은 [`paper/README.md`](paper/README.md)에 있습니다.
 
