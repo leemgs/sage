@@ -52,6 +52,16 @@ def init(args):
     items = load_jsonl(args.input)
     if args.annotators < 3:
         raise SystemExit("At least three independent annotators are required.")
+    if not items:
+        raise SystemExit("Input contains no items.")
+    ids = [item.get("id") for item in items if isinstance(item, dict)]
+    if len(ids) != len(items) or any(not isinstance(i, str) or not i.strip() for i in ids):
+        raise SystemExit("Every item must have a non-empty string id.")
+    if len(ids) != len(set(ids)):
+        raise SystemExit("Input contains duplicate item ids.")
+    if any(not isinstance(item.get("question"), str) or not item["question"].strip()
+           for item in items):
+        raise SystemExit("Every item must have a non-empty question.")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(args.seed)
@@ -97,8 +107,17 @@ def load_completed_annotations(directory, missing_ok=frozenset()):
         raise SystemExit("Need at least three completed annotator files.")
     packets, expected_ids, questions = [], None, {}
     for path in files:
-        rows = list(csv.DictReader(path.open(encoding="utf-8-sig")))
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            fields = reader.fieldnames or []
+            if len(fields) != len(set(fields)) or not {"item_id", "question", *RATING_SLOTS}.issubset(fields):
+                raise SystemExit(f"Invalid annotation CSV header in {path}")
+            rows = list(reader)
+        if any(None in row or any(value is None for value in row.values()) for row in rows):
+            raise SystemExit(f"Malformed annotation CSV row in {path}")
         ids = [row.get("item_id", "") for row in rows]
+        if any(not item_id.strip() for item_id in ids):
+            raise SystemExit(f"Missing item_id in {path}")
         if len(ids) != len(set(ids)):
             raise SystemExit(f"Duplicate item_id in {path}")
         if expected_ids is None:

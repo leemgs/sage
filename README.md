@@ -98,6 +98,8 @@ bash code/check_reproducibility.sh   # clean clone에서 재생성 후 커밋된
 `code/tests/test_check_numbers.py`의 일부 테스트는 git history(논문 파일의 마지막
 변경 commit)를 확인하므로 전체 history가 있는 clone에서 실행해야 합니다.
 
+Annotation CLI는 빈 입력, 중복/누락된 항목 ID, 잘못된 CSV 행을 명시적으로 거부합니다. 실제 연구 데이터 없이 검증하려면 `python -m unittest discover -s code/tests -p test_annotation_input_validation.py`를 실행하세요.
+
 ## LLM 실험 재실행
 
 E5 실행 계획은 API key 없이 `python code/run_e5.py --dry-run`으로
