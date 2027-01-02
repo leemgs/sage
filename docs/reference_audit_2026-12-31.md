@@ -1,5 +1,76 @@
 # SAGE — Reference Audit (2026-12-31)
 
+> **What this page gives you:** a live check of all 25 references in the SAGE manuscript (`paper/section/095_reference_nature.tex`) — every entry verified, 2 rendering fixes with evidence, a reproducible PDF rebuild, and the notes left for the authors.
+
+## At a glance
+
+| Metric | Value | Source |
+|---|---|---|
+| 📚 References checked | **25** (`\bibitem` entries; 0 duplicates) | §1 Audit summary |
+| ✅ Verified real / existing | **25 / 25** | §1 |
+| ✅ Verified, no change | **23** (산출) | counted from §3 rows |
+| 🛠️ Fixed | **2** (1 wrong URL, 1 title hyphen) | §1, §2 |
+| ❌ Hallucinated · retracted | **0 · 0** | §1 |
+| 🔗 Cited ↔ bibliography | **25 / 25** cited, 0 undefined, 0 uncited | §1 |
+| 📄 Rebuilt PDFs | `main.pdf` 26 pp. · `supplementary.pdf` 10 pp. (both unchanged) | §1 |
+| ⚠️ Author-decision notes | **5** (산출) | counted from §4 list |
+
+> [!NOTE]
+> Values marked (산출) were counted directly from this file's own rows (§3 table, §4 list); every other value is quoted from §1. Audit date 2026-12-31 (Asia/Seoul).
+
+### Verification outcome by category
+
+```mermaid
+pie showData title Outcome of the 25 references (counted from §3 rows)
+    "Verified - no change" : 23
+    "URL fixed" : 1
+    "Title hyphen fixed" : 1
+```
+
+### Which sources confirmed the references
+
+Each reference was checked against one or more sources (legend in §3); the bars count how many of the 25 rows list each source.
+
+```mermaid
+xychart-beta
+    title "Rows citing each verification source (counted from §3, 산출)"
+    x-axis [ "CR", "OA", "WS", "AX", "ACL", "OR", "NP", "OL" ]
+    y-axis "References" 0 --> 16
+    bar [14, 13, 10, 6, 4, 4, 3, 1]
+```
+
+| Code | Source | Rows (산출) |
+|---|---|---:|
+| CR | Crossref REST API | 14 |
+| OA | OpenAlex API (`is_retracted`) | 13 |
+| WS | web search / publisher page | 10 |
+| AX | arXiv API + abs page | 6 |
+| ACL | ACL Anthology | 4 |
+| OR | OpenReview live forum page | 4 |
+| NP | NeurIPS proceedings metadata | 3 |
+| OL | Open Library API | 1 |
+
+### How the audit was run
+
+```mermaid
+flowchart LR
+    A["25 bibitem entries<br/>095_reference_nature.tex"] --> B["Query primary records<br/>CR, OA, ACL, AX, NP, OL"]
+    B --> C["Open OpenReview IDs<br/>in a live browser"]
+    C --> D["Request all 25 URLs live<br/>DOI redirect check"]
+    D --> E{"Field or URL<br/>mismatch?"}
+    E -- "2 entries" --> F["Fix chen2021timeqa URL<br/>+ kim2025tdbench title"]
+    E -- "23 entries" --> G["Verified, no change"]
+    F --> H["./run.sh rebuild twice<br/>identical SHA-256"]
+    G --> H
+    H --> I["Update PDF lines in<br/>paper/SHA256SUMS.txt"]
+```
+
+> [!TIP]
+> The full 25-row verification table in §3 is folded — expand it, or search for the bib key.
+
+---
+
+
 Full live verification, correction and PDF rebuild of every reference in the
 Nature Machine Intelligence submission of **SAGE** (`leemgs/sage`,
 *Situation engineering: separating evidence applicability from availability in AI systems*).
@@ -61,6 +132,10 @@ primary records exactly.
 
 ## 3. Complete verification table (all 25 references)
 
+<details>
+<summary>Full verification table — all 25 references, one row per reference</summary>
+
+
 Legend — **CR**: Crossref REST API `https://api.crossref.org/works/<DOI>`; **AX**: arXiv
 API `https://export.arxiv.org/api/query?id_list=<id>` + `https://arxiv.org/abs/<id>`;
 **ACL**: `https://aclanthology.org/<id>.bib` + landing page; **OR**: OpenReview live forum
@@ -95,6 +170,9 @@ publisher page.
 | 23 | `snodgrass1992temporal` | Snodgrass, *Temporal databases* | In *Theories and Methods of Spatio-Temporal Reasoning in Geographic Space* (eds Frank, Campari & Formentini), LNCS **639**, pp. 22–64, Springer 1992; DOI `10.1007/3-540-55966-3_2` | CR, WS (Springer book page) | Verified |
 | 24 | `vanbenthem1996dynamic` | van Benthem, *Dynamic logic for belief revision* | *J. Appl. Non-Classical Logics* **17**(2), 129–155 (2007); DOI `10.3166/jancl.17.129-155` | CR, OA | Verified |
 | 25 | `stalnaker2002common` | Stalnaker, *Common ground* | *Linguist. Philos.* **25**(5–6), 701–721 (2002); DOI `10.1023/A:1020867916902` | CR, OA | Verified |
+
+</details>
+
 
 ### URL / DOI resolution checks
 
