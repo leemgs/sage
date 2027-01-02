@@ -2,6 +2,10 @@
 
 > SAGE 원고(`paper/`)를 뒷받침하는 문서 폴더입니다. 지금은 참고문헌 감사 보고서 1건이 있으며, 저자·심사자가 원고의 참고문헌 25개가 실재하고 정확하며 본문 인용과 맞는지 한 번에 확인할 수 있습니다.
 
+![SAGE 참고문헌 감사 대시보드: 25개 검사, 23개 변경 없이 검증, 2개 수정, 허위·철회 0](figures/reference-audit-dashboard.svg)
+
+<sub>📊 참고문헌 감사 대시보드(<a href="figures/make_figures.py"><code>figures/make_figures.py</code></a>로 생성): KPI 값은 감사 §1 인용, 분포는 감사 §3 행에서 산출. 항목별 상태는 감사 문서의 <a href="reference_audit_2026-12-31.md#status-board--every-entry-grouped-by-outcome">status board</a>에서 확인.</sub>
+
 ## 한눈에 보기
 
 | 항목 | 값 | 근거 |
@@ -30,6 +34,7 @@ flowchart LR
 | 문서 | 무엇을 담았나 | 날짜 | 읽을 때 |
 |---|---|---|---|
 | [reference_audit_2026-12-31.md](reference_audit_2026-12-31.md) | 참고문헌 25개 전수 실시간 검증(Crossref·OpenAlex·ACL·arXiv·OpenReview 등), 수정 2건 전후 비교, 재현 가능한 PDF 재빌드, 저자 판단 메모 | 2026-12-31 | 투고·수정 직전, 또는 심사자가 인용을 문제 삼을 때 |
+| [figures/reference-audit-dashboard.svg](figures/reference-audit-dashboard.svg) | 감사 결과를 한 장으로 요약한 대시보드(KPI 카드, 결과 도넛, 식별자·검증 출처 막대). [`make_figures.py`](figures/make_figures.py)로 다시 생성 | 2027-01-02 | 10초 만에 상태를 보거나 발표 자료에 재사용할 때 |
 
 ## 어디서부터 읽을까
 
